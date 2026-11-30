@@ -1,261 +1,473 @@
 "use client";
 
-import Link from "next/link";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Globe,
-  Code2,
-  Search,
-  Layers,
-  Sparkles,
-  Smartphone,
-  Megaphone,
-} from "lucide-react";
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  animate,
+} from "framer-motion";
 
-const previews = [
-  { icon: Code2, title: "Web Development", color: "bg-blue-50 text-blue-600" },
-  { icon: Search, title: "SEO Growth", color: "bg-purple-50 text-purple-600" },
+/* =========================================
+   KIDIWEBTECH SEO SERVICES
+========================================= */
+
+const heroServices = [
   {
-    icon: Megaphone,
-    title: "Digital Marketing",
-    color: "bg-orange-50 text-orange-600",
+    number: "01",
+    question: "Need a Website in Hyderabad?",
+    answer: "We Build It.",
+    description:
+      "Looking for a website development company in Hyderabad? KIDIWEBTECH creates professional, responsive and SEO-friendly business websites for companies across Telangana and Andhra Pradesh.",
+    keyword: "Website Development Company in Hyderabad",
+    href: "/website-development-services",
+    background: "linear-gradient(125deg,#09090B 0%,#272044 50%,#7137A8 100%)",
+    accent: "#FACC15",
   },
-  { icon: Smartphone, title: "Mobile Apps", color: "bg-cyan-50 text-cyan-600" },
+  {
+    number: "02",
+    question: "Need Professional Website Design?",
+    answer: "We Design It.",
+    description:
+      "Choose KIDIWEBTECH for website designing services in Hyderabad. We create modern UI/UX designs, responsive websites and conversion-focused landing pages.",
+    keyword: "Website Designing Company in Hyderabad",
+    href: "/services/web-development-company-hyderabad",
+    background: "linear-gradient(125deg,#071426 0%,#075985 55%,#0891B2 100%)",
+    accent: "#67E8F9",
+  },
+  {
+    number: "03",
+    question: "Need an E-Commerce Website?",
+    answer: "Start Selling.",
+    description:
+      "Get professional e-commerce website development with secure payment gateways, product management, shopping carts and mobile-friendly online stores.",
+    keyword: "E-Commerce Website Development",
+    href: "/ecommerce-development-services",
+    background: "linear-gradient(125deg,#250A30 0%,#861657 55%,#DB2777 100%)",
+    accent: "#FBCFE8",
+  },
+  {
+    number: "04",
+    question: "Need a Mobile App?",
+    answer: "We Build Apps.",
+    description:
+      "Partner with a mobile app development company in Hyderabad for custom Android, iOS and cross-platform mobile application development.",
+    keyword: "Mobile App Development Company in Hyderabad",
+    href: "/services/mobile-app-development-hyderabad",
+    background: "linear-gradient(125deg,#052E25 0%,#047857 55%,#10B981 100%)",
+    accent: "#A7F3D0",
+  },
+  {
+    number: "05",
+    question: "Want Better Google Rankings?",
+    answer: "Rank Higher.",
+    description:
+      "Grow your organic traffic with SEO services in Hyderabad, including technical SEO, on-page SEO, off-page SEO, keyword research and local SEO.",
+    keyword: "SEO Services in Hyderabad",
+    href: "/seo-services-hyderabad",
+    background: "linear-gradient(125deg,#171044 0%,#4338CA 55%,#8B5CF6 100%)",
+    accent: "#DDD6FE",
+  },
+  {
+    number: "06",
+    question: "Need Digital Marketing?",
+    answer: "Grow Online.",
+    description:
+      "KIDIWEBTECH provides digital marketing services in Hyderabad, including SEO, social media marketing, Google Ads and performance marketing.",
+    keyword: "Digital Marketing Agency in Hyderabad",
+    href: "/digital-marketing",
+    background: "linear-gradient(125deg,#431407 0%,#C2410C 55%,#F59E0B 100%)",
+    accent: "#FDE68A",
+  },
+  {
+    number: "07",
+    question: "Want More Local Customers?",
+    answer: "Get Discovered.",
+    description:
+      "Improve your business visibility with local SEO services in Hyderabad, Google Business Profile optimization and location-based SEO across Telangana and Andhra Pradesh.",
+    keyword: "Local SEO Services in Hyderabad",
+    href: "/local-seo-services-hyderabad",
+    background: "linear-gradient(125deg,#082F49 0%,#0369A1 55%,#4F46E5 100%)",
+    accent: "#BAE6FD",
+  },
+
+  {
+    number: "08",
+    question: "Need AI & Business Automation?",
+    answer: "Automate Smarter.",
+    description:
+      "Looking for AI automation services in Hyderabad? KIDIWEBTECH helps businesses automate workflows, integrate AI-powered tools, streamline operations and improve productivity with intelligent business automation solutions.",
+    keyword: "AI Automation Services in Hyderabad",
+    href: "/ai-automation",
+    background: "linear-gradient(125deg,#18181B 0%,#713F12 55%,#CA8A04 100%)",
+    accent: "#FDE047",
+  },
 ];
 
-export default function HeroSection() {
-  return (
-    <section className="relative min-h-[700px] overflow-hidden bg-white">
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute right-[10%] top-0 h-[500px] w-[500px] rounded-full bg-blue-100/40 blur-[130px]" />
-        <div className="absolute bottom-0 left-0 h-[350px] w-[350px] rounded-full bg-cyan-100/30 blur-[120px]" />
-      </div>
+/* =========================================
+   MAIN HERO COMPONENT
+========================================= */
 
-      <div className="relative mx-auto grid max-w-[1500px] items-center px-6 py-20 lg:min-h-[740px] lg:grid-cols-[48%_52%] lg:px-10 xl:px-16">
-        {/* LEFT CONTENT */}
+export default function Hero() {
+  const [active, setActive] = useState(0);
+  const [dragging, setDragging] = useState(false);
+
+  const angle = useMotionValue(-10);
+
+  const smoothAngle = useSpring(angle, {
+    stiffness: 65,
+    damping: 12,
+    mass: 1.2,
+  });
+
+  const service = heroServices[active];
+
+  /* AUTOMATIC PENDULUM ANIMATION */
+
+  useEffect(() => {
+    if (dragging) return;
+
+    const controls = animate(angle, [-12, 12, -12], {
+      duration: 4,
+      ease: "easeInOut",
+      repeat: Infinity,
+    });
+
+    return () => controls.stop();
+  }, [dragging, angle]);
+
+  /* AUTOMATIC SERVICE SWITCHING */
+
+  useEffect(() => {
+    if (dragging) return;
+
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % heroServices.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [dragging]);
+
+  /* DRAG INTERACTION */
+
+  const handleDrag = (_, info) => {
+    const newAngle = Math.max(-38, Math.min(38, info.offset.x * 0.45));
+
+    angle.set(newAngle);
+  };
+
+  const handleDragEnd = (_, info) => {
+    setDragging(false);
+
+    const velocity = info.velocity.x;
+
+    const throwAngle = Math.max(
+      -25,
+      Math.min(25, info.offset.x * 0.45 + velocity * 0.025),
+    );
+
+    angle.set(throwAngle);
+
+    setActive((prev) => (prev + 1) % heroServices.length);
+  };
+
+  /* =========================================
+     RENDER
+  ========================================= */
+
+  return (
+    <section
+      id="home"
+      className="relative min-h-[760px] overflow-hidden bg-black text-white lg:min-h-[850px]"
+    >
+      {/* DYNAMIC GRADIENT BACKGROUND */}
+
+      <AnimatePresence mode="sync">
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
+          key={service.number}
+          className="absolute inset-0"
+          style={{
+            background: service.background,
+          }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.4 }}
+        />
+      </AnimatePresence>
+
+      {/* BACKGROUND LIGHT EFFECTS */}
+
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.14),transparent_45%)]" />
+
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,transparent_30%,rgba(255,255,255,0.04)_50%,transparent_70%)]" />
+
+      {/* NAVIGATION */}
+
+      <nav className="relative z-30 mx-auto flex max-w-7xl items-center justify-between px-6 py-7 lg:px-12">
+        <a
+          href="/"
+          className="text-2xl font-black tracking-tight"
+          aria-label="KIDIWEBTECH Home"
+        >
+          KIDIWEB
+          <span className="text-yellow-400">TECH.</span>
+        </a>
+
+        <div className="hidden items-center gap-8 text-sm font-semibold md:flex">
+          <a href="/" className="transition hover:text-yellow-300">
+            Home
+          </a>
+
+          <a href="#services" className="transition hover:text-yellow-300">
+            Services
+          </a>
+
+          <a href="/about" className="transition hover:text-yellow-300">
+            About
+          </a>
+
+          <a href="/contact" className="transition hover:text-yellow-300">
+            Contact
+          </a>
+        </div>
+
+        <a
+          href="/contact"
+          className="rounded-full bg-yellow-400 px-6 py-3 text-sm font-bold text-black shadow-lg transition hover:-translate-y-1 hover:bg-white"
+        >
+          Get a Free Quote ↗
+        </a>
+      </nav>
+
+      {/* HERO HEADING */}
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-10 text-center lg:px-12 lg:pt-14">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="mb-5 text-[10px] font-bold uppercase tracking-[0.3em] text-white/75 sm:text-xs sm:tracking-[0.35em]"
+        >
+          Website Development & Digital Marketing Agency
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="relative z-20 max-w-[660px]"
+          className="text-5xl font-black leading-[1.05] tracking-tight sm:text-7xl lg:text-[88px]"
         >
-          {/* Announcement */}
-          <Link
-            href="/services"
-            className="mb-10 inline-flex items-center gap-3 rounded-full border border-gray-200 bg-gray-50 py-2 pl-3 pr-4 text-sm font-medium text-gray-700 transition hover:border-blue-300 hover:bg-blue-50"
+          Grow Your Business.
+          <br />
+          <span className="text-yellow-300">Go Digital With Us.</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.7 }}
+          className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/80 sm:text-base"
+        >
+          KIDIWEBTECH is a website development and digital marketing company in
+          Hyderabad helping businesses across Telangana and Andhra Pradesh grow
+          through web design, SEO, mobile apps and digital marketing.
+        </motion.p>
+      </div>
+
+      {/* QUESTION AND ANSWER AREA */}
+
+      <div className="relative mx-auto mt-12 flex h-[430px] max-w-7xl items-start justify-center px-4 sm:h-[480px]">
+        {/* LEFT QUESTION */}
+
+        <div className="absolute left-0 top-12 z-10 w-[43%] pr-2 text-right sm:top-16 sm:pr-4">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={service.question}
+              initial={{
+                opacity: 0,
+                x: -50,
+                filter: "blur(8px)",
+              }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                filter: "blur(0px)",
+              }}
+              exit={{
+                opacity: 0,
+                x: -30,
+              }}
+              transition={{ duration: 0.65 }}
+            >
+              <span className="mb-3 block text-[9px] font-bold tracking-[0.2em] text-white/50 sm:text-xs sm:tracking-[0.3em]">
+                THE QUESTION
+              </span>
+
+              <h2 className="text-xl font-black leading-tight sm:text-4xl lg:text-5xl">
+                {service.question}
+              </h2>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* RIGHT ANSWER */}
+
+        <div className="absolute right-0 top-12 z-10 w-[43%] pl-2 text-left sm:top-16 sm:pl-4">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={service.answer}
+              initial={{
+                opacity: 0,
+                x: 50,
+                filter: "blur(8px)",
+              }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                filter: "blur(0px)",
+              }}
+              exit={{
+                opacity: 0,
+                x: 30,
+              }}
+              transition={{ duration: 0.65 }}
+            >
+              <span className="mb-3 block text-[9px] font-bold tracking-[0.2em] text-yellow-300/70 sm:text-xs sm:tracking-[0.3em]">
+                THE ANSWER
+              </span>
+
+              <h2 className="text-2xl font-black leading-tight text-yellow-300 sm:text-4xl lg:text-5xl">
+                {service.answer}
+              </h2>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* CENTRAL PENDULUM */}
+
+        <motion.div
+          className="absolute left-1/2 top-0 z-20 flex flex-col items-center"
+          style={{
+            rotate: smoothAngle,
+            transformOrigin: "top center",
+            x: "-50%",
+          }}
+        >
+          {/* HANGING CORD */}
+
+          <div className="relative h-[180px] w-[2px] bg-gradient-to-b from-white/40 via-white to-white/60 shadow-[0_0_8px_rgba(255,255,255,0.5)] sm:h-[200px]">
+            <div className="absolute -left-[3px] top-0 h-2 w-2 rounded-full bg-yellow-300 shadow-lg" />
+          </div>
+
+          {/* GLOSSY 3D TILE */}
+
+          <motion.div
+            drag="x"
+            dragConstraints={{
+              left: -160,
+              right: 160,
+            }}
+            dragElastic={0.75}
+            dragMomentum={true}
+            onDragStart={() => setDragging(true)}
+            onDrag={handleDrag}
+            onDragEnd={handleDragEnd}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative flex h-36 w-36 cursor-grab flex-col items-center justify-center rounded-[25px] border border-white/30 bg-gradient-to-br from-white/30 via-white/10 to-black/50 p-4 text-center shadow-[0_25px_70px_rgba(0,0,0,0.5)] backdrop-blur-2xl active:cursor-grabbing sm:h-44 sm:w-44"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <Sparkles size={17} />
-            </span>
+            {/* GLOSS REFLECTION */}
 
-            <span>Creative Digital Solutions</span>
+            <div className="pointer-events-none absolute inset-x-2 top-2 h-12 rounded-t-[20px] bg-gradient-to-b from-white/30 to-transparent" />
 
-            <span className="h-5 w-px bg-gray-300" />
+            {/* LOGO */}
 
-            <span className="hidden sm:inline">Explore What We Do</span>
-
-            <ArrowRight size={16} />
-          </Link>
-
-          {/* Heading */}
-          <h1 className="text-[43px] font-bold leading-[1.09] tracking-[-2px] text-[#171717] sm:text-6xl lg:text-[58px] xl:text-[65px]">
-            We Build Digital
-            <span className="block">Experiences That</span>
-            <span className="block bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-400 bg-clip-text text-transparent">
-              Grow Businesses.
-            </span>
-          </h1>
-
-          {/* Description */}
-          <p className="mt-7 max-w-[600px] text-base leading-8 text-gray-500 sm:text-lg">
-            Transform your business with innovative website development,
-            powerful SEO, creative design and digital marketing solutions. We
-            turn your ideas into impactful digital experiences.
-          </p>
-
-          {/* Buttons */}
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-3 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-blue-600/30"
-            >
-              Start Your Project
-              <ArrowRight
-                size={18}
-                className="transition-transform group-hover:translate-x-1"
+            <div className="relative z-10 flex items-center justify-center">
+              <img
+                src="/kidiwebtech-logo.png"
+                alt="KIDIWEBTECH Logo"
+                className="h-16 w-auto max-w-[130px] object-contain sm:h-20"
               />
-            </Link>
-
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-3 rounded-xl border border-gray-300 bg-white px-7 py-4 font-semibold text-gray-900 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:text-blue-600"
-            >
-              Explore Our Work
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-
-          {/* Trust Section */}
-          <div className="mt-12 border-t border-gray-100 pt-7">
-            <p className="text-sm font-medium text-gray-500">
-              Digital solutions for ambitious businesses
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-4">
-              {previews.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-center gap-2 text-sm font-semibold text-gray-600"
-                  >
-                    <span className={`rounded-lg p-2 ${item.color}`}>
-                      <Icon size={17} />
-                    </span>
-                    {item.title}
-                  </div>
-                );
-              })}
             </div>
-          </div>
+
+            <div className="relative z-10 mt-2 text-[9px] font-bold tracking-[0.25em] text-white/90 sm:text-[10px]">
+              KIDIWEBTECH
+            </div>
+
+            <div className="absolute bottom-3 h-1 w-10 rounded-full bg-yellow-300" />
+
+            <div className="pointer-events-none absolute inset-0 rounded-[25px] ring-1 ring-inset ring-white/10" />
+          </motion.div>
         </motion.div>
 
-        {/* RIGHT VISUAL COLLAGE */}
-        <div className="relative mt-16 h-[540px] w-full lg:mt-0 lg:h-[650px]">
-          {/* Main website preview */}
-          <motion.div
-            initial={{ opacity: 0, x: 70 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1 }}
-            className="absolute left-[8%] top-[12%] z-10 w-[82%] overflow-hidden rounded-[24px] border border-gray-200 bg-white p-2 shadow-[0_20px_80px_rgba(0,0,0,0.10)]"
-          >
-            <div className="rounded-[18px] border border-gray-100 bg-[#fafafa] p-4 sm:p-5">
-              <div className="flex items-center justify-between border-b border-gray-200 pb-4">
-                <div className="flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-lg bg-blue-600" />
-                  <span className="font-bold text-gray-900">Your Brand</span>
-                </div>
+        {/* DRAG HINT */}
 
-                <div className="flex gap-2">
-                  <div className="h-2 w-9 rounded bg-gray-200" />
-                  <div className="h-2 w-9 rounded bg-gray-200" />
-                  <div className="h-2 w-9 rounded bg-gray-200" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 py-8">
-                <div className="flex flex-col justify-center">
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-blue-600 sm:text-xs">
-                    Digital Excellence
-                  </span>
-
-                  <h3 className="mt-3 text-xl font-extrabold leading-tight text-gray-900 sm:text-3xl">
-                    Build Your
-                    <span className="block text-blue-600">Online Future.</span>
-                  </h3>
-
-                  <p className="mt-3 text-[10px] leading-5 text-gray-500 sm:text-xs">
-                    Modern websites built for growth, performance and
-                    conversions.
-                  </p>
-
-                  <div className="mt-5 h-8 w-24 rounded-lg bg-blue-600 sm:h-10 sm:w-32" />
-                </div>
-
-                <div className="relative flex min-h-[180px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-blue-100 via-indigo-100 to-cyan-100">
-                  <div className="absolute h-32 w-32 rounded-full bg-blue-500/30 blur-2xl" />
-                  <div className="relative flex h-28 w-28 rotate-[-10deg] items-center justify-center rounded-3xl border border-white/80 bg-white/70 shadow-xl backdrop-blur-xl">
-                    <Globe size={65} className="text-blue-600" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                {["Design", "Development", "Growth"].map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-lg border border-gray-100 bg-white p-3 text-center"
-                  >
-                    <div className="mx-auto mb-2 h-5 w-5 rounded-md bg-blue-100" />
-                    <span className="text-[9px] font-semibold text-gray-600 sm:text-xs">
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Top floating card */}
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 5, repeat: Infinity }}
-            className="absolute right-[-2%] top-[2%] z-20 hidden w-[210px] rounded-2xl border border-gray-200 bg-white p-4 shadow-xl sm:block"
-          >
-            <div className="flex items-center gap-2">
-              <span className="rounded-lg bg-blue-50 p-2 text-blue-600">
-                <Search size={19} />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-gray-900">SEO Growth</p>
-                <p className="text-[10px] text-gray-400">Search visibility</p>
-              </div>
-            </div>
-
-            <div className="mt-5 flex h-12 items-end gap-1.5">
-              {[25, 40, 30, 55, 45, 75, 65, 95].map((height, i) => (
-                <div
-                  key={i}
-                  style={{ height: `${height}%` }}
-                  className="flex-1 rounded-t bg-gradient-to-t from-blue-600 to-cyan-400"
-                />
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Bottom floating card */}
-          <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 6, repeat: Infinity }}
-            className="absolute bottom-[7%] left-[-2%] z-20 w-[220px] rounded-2xl border border-gray-200 bg-white p-4 shadow-xl sm:w-[250px]"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold text-gray-900">
-                  Digital Services
-                </p>
-                <p className="mt-1 text-[10px] text-gray-400">
-                  All under one roof
-                </p>
-              </div>
-              <Layers className="text-blue-600" size={22} />
-            </div>
-
-            <div className="mt-4 space-y-3">
-              {previews.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.title} className="flex items-center gap-3">
-                    <span className={`rounded-lg p-2 ${item.color}`}>
-                      <Icon size={14} />
-                    </span>
-                    <span className="text-xs font-medium text-gray-700">
-                      {item.title}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Decorative gradient */}
-          <div className="absolute bottom-0 right-0 h-48 w-48 rounded-full bg-blue-100/70 blur-[90px]" />
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-center">
+          <p className="animate-pulse text-[9px] font-semibold uppercase tracking-[0.2em] text-white/60 sm:text-xs sm:tracking-[0.25em]">
+            ↔ Grab & Throw The Tile
+          </p>
         </div>
       </div>
+
+      {/* SERVICE DESCRIPTION AND CTA */}
+
+      <div className="relative z-10 mx-auto -mt-1 flex max-w-7xl flex-col items-center justify-between gap-6 px-6 pb-10 sm:flex-row lg:px-12">
+        <div className="max-w-2xl text-center sm:text-left">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={service.number}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.5 }}
+            >
+              <p className="text-sm leading-7 text-white/80">
+                {service.description}
+              </p>
+
+              <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.15em] text-yellow-300 sm:text-xs">
+                {service.keyword}
+              </p>
+
+              <p className="mt-2 text-xs font-bold tracking-widest text-white/40">
+                {service.number} / 08 — KIDIWEBTECH SERVICES
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <a
+          href={service.href}
+          className="shrink-0 rounded-full bg-yellow-400 px-8 py-4 text-sm font-black text-black shadow-lg transition hover:-translate-y-1 hover:bg-white"
+        >
+          Explore This Service ↗
+        </a>
+      </div>
+
+      {/* SERVICE NAVIGATION */}
+
+      {/* <div
+        id="services"
+        className="relative z-20 mx-auto flex max-w-7xl flex-wrap justify-center gap-2 px-6 pb-10"
+      >
+        {heroServices.map((item, index) => (
+          <button
+            key={item.number}
+            onClick={() => setActive(index)}
+            aria-label={`View ${item.keyword}`}
+            aria-pressed={active === index}
+            className={`rounded-full border px-4 py-2 text-xs font-bold transition-all duration-300 ${
+              active === index
+                ? "border-yellow-300 bg-yellow-300 text-black shadow-lg"
+                : "border-white/20 bg-white/10 text-white/70 hover:bg-white/20"
+            }`}
+          >
+            {item.number}
+          </button>
+        ))}
+      </div> */}
     </section>
   );
 }

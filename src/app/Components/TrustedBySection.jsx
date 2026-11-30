@@ -3,19 +3,133 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const clients = [
-  "/Clients/logo1.png",
-  "/Clients/logo2.png",
-  "/Clients/logo3.png",
-  "/Clients/logo4.png",
-  "/Clients/logo5.jpg",
-  "/Clients/logo6.jpg",
-  "/Clients/logo7.webp",
+// ==========================================
+// CLIENT LOGOS
+// ==========================================
 
-  "/Clients/logo9.jpeg",
-  "/Clients/logo10.jpeg",
-  "/Clients/logo11.jpeg",
+const clients = [
+  // Company image logos
+
+  { name: "ARK Infra", logo: "/Clients/logo2.png" },
+  { name: "ASB Facility Management", logo: "/Clients/logo3.png" },
+  { name: "GuruDeep EduHub Plus", logo: "/Clients/logo4.png" },
+  { name: "Suvira Facilities", logo: "/Clients/logo5.jpg" },
+  { name: "Matsyaa Aquatech", logo: "/Clients/logo6.jpg" },
+  { name: "Epoque Group", logo: "/Clients/logo7.webp" },
+  { name: "Hip Hip Videos", logo: "/Clients/logo9.jpeg" },
+  { name: "Kalika Engineering", logo: "/Clients/logo10.jpeg" },
+  { name: "Suvira Tech", logo: "/Clients/logo11.jpeg" },
+  { name: "Company 15", logo: "/Clients/logo15.png" },
+  { name: "Company 16", logo: "/Clients/logo16.webp" },
+  { name: "Company 17", logo: "/Clients/logo17.webp" },
+  { name: "Company 18", logo: "/Clients/logo18.webp" },
+  { name: "Company 19", logo: "/Clients/logo19.webp" },
+  { name: "Company 20", logo: "/Clients/logo20.png" },
+
+  { name: "Company 22", logo: "/Clients/logo21.jpg" },
+  { name: "Company 22", logo: "/Clients/logo22.webp" },
+  { name: "Company 23", logo: "/Clients/logo23.jpg" },
+
+  // Text-based company logos
+  { name: "SAV7 IMPEX" },
+  { name: "ZENTRO AUTO PARTS" },
+  { name: "LISHAYZ" },
 ];
+
+// ==========================================
+// TEXT LOGO STYLES
+// ==========================================
+
+const brandStyles = {
+  "SAV7 IMPEX": "font-sans font-black tracking-[0.16em] text-blue-700",
+
+  "SUVIRA SEVA SAMITHI":
+    "font-serif font-bold italic tracking-wide text-emerald-700",
+
+  "GGG CAPITAL LIMITED": "font-sans font-black tracking-tighter text-slate-800",
+
+  "ZENTRO AUTO PARTS":
+    "font-sans font-black italic tracking-tight text-red-700",
+
+  LISHAYZ: "font-serif font-black tracking-[0.2em] text-rose-700",
+
+  DEVELLE: "font-sans font-bold tracking-[0.25em] text-purple-700",
+};
+
+// ==========================================
+// TEXT BRAND LOGO
+// ==========================================
+
+function TextBrandLogo({ name }) {
+  return (
+    <div className="flex h-full w-full items-center justify-center overflow-hidden px-2">
+      <span
+        title={name}
+        className={`
+          whitespace-nowrap text-center
+          text-[14px] sm:text-base md:text-lg
+          leading-none
+          transition-transform duration-300
+          hover:scale-105
+          ${brandStyles[name] || "font-bold text-slate-700"}
+        `}
+      >
+        {name}
+      </span>
+    </div>
+  );
+}
+
+// ==========================================
+// COMMON LOGO ITEM
+// ==========================================
+
+function ClientLogo({ client }) {
+  return (
+    <div
+      className="
+        flex h-[88px] w-[176px] shrink-0
+        items-center justify-center
+        sm:h-[96px] sm:w-[190px]
+        md:h-[104px] md:w-[200px]
+      "
+    >
+      <div
+        className="
+          flex h-[72px] w-[164px]
+          items-center justify-center
+          overflow-hidden
+          sm:h-[78px] sm:w-[180px]
+          md:h-[84px] md:w-[190px]
+        "
+      >
+        {client.logo ? (
+          <Image
+            src={client.logo}
+            alt={`${client.name} logo`}
+            width={190}
+            height={84}
+            loading="lazy"
+            sizes="(max-width: 640px) 164px, 190px"
+            className="
+              block h-full w-full
+              object-contain
+              opacity-90
+              transition-all duration-300
+              hover:scale-105 hover:opacity-100
+            "
+          />
+        ) : (
+          <TextBrandLogo name={client.name} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// TECHNOLOGIES
+// ==========================================
 
 const technologies = [
   // Search & Marketing
@@ -62,11 +176,9 @@ const technologies = [
 
   // UI/UX & Creative Design
   { name: "Figma", slug: "figma" },
-
   { name: "Framer", slug: "framer" },
 
   // Cloud & Deployment
-
   { name: "Google Cloud", slug: "googlecloud" },
   { name: "Vercel", slug: "vercel" },
   { name: "Netlify", slug: "netlify" },
@@ -75,21 +187,46 @@ const technologies = [
   { name: "Git", slug: "git" },
 
   // AI & Automation
-
   { name: "Google Gemini", slug: "googlegemini" },
 ];
 
+// ==========================================
+// MAIN COMPONENT
+// ==========================================
+
 export default function TrustedBySection() {
   return (
-    <section className="relative isolate overflow-hidden bg-white px-4 py-4 sm:px-6 md:py-4">
-      {/* Background Effects */}
+    <section
+      className="
+      relative isolate overflow-hidden
+      bg-white px-4 py-8
+      sm:px-6 md:py-10
+    "
+    >
+      {/* BACKGROUND EFFECTS */}
+
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-32 top-0 h-[350px] w-[350px] rounded-full bg-blue-100/40 blur-[120px]" />
-        <div className="absolute -right-32 bottom-0 h-[350px] w-[350px] rounded-full bg-cyan-100/40 blur-[120px]" />
+        <div
+          className="
+          absolute -left-32 top-0
+          h-[350px] w-[350px]
+          rounded-full bg-blue-100/40 blur-[120px]
+        "
+        />
+
+        <div
+          className="
+          absolute -right-32 bottom-0
+          h-[350px] w-[350px]
+          rounded-full bg-cyan-100/40 blur-[120px]
+        "
+        />
       </div>
 
       <div className="relative mx-auto max-w-7xl">
-        {/* ================= CLIENT SECTION ================= */}
+        {/* ======================================
+            CLIENT SECTION
+        ====================================== */}
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -97,73 +234,125 @@ export default function TrustedBySection() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
         >
-          <h2 className="mx-auto mb-8 max-w-5xl text-center text-base font-medium text-neutral-500 md:mb-10 md:text-lg">
+          <h2
+            className="
+            mx-auto mb-8 max-w-5xl
+            text-center text-base font-medium
+            text-neutral-500
+            md:mb-10 md:text-lg
+          "
+          >
             Trusted by businesses and brands working with us
           </h2>
 
-          {/* Client Logos */}
-          <div className="flex flex-wrap items-center justify-center gap-y-8">
-            {clients.map((logo, index) => (
-              <motion.div
-                key={logo}
-                initial={{ opacity: 0, y: 25, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{
-                  scale: 1.12,
-                  y: -5,
-                  transition: { duration: 0.3 },
-                }}
-                className="group flex h-20 w-1/2 items-center justify-center px-3 sm:h-24 sm:w-1/3 sm:px-5 lg:w-1/4 xl:w-1/5"
-              >
-                <Image
-                  src={logo}
-                  alt={`KidiWebTech client ${index + 1}`}
-                  width={220}
-                  height={80}
-                  loading="lazy"
-                  sizes="(max-width: 640px) 140px, (max-width: 1280px) 180px, 220px"
-                  className="h-auto max-h-[42px] w-auto max-w-[150px] object-contain opacity-80 transition-all duration-500 group-hover:opacity-100 sm:max-h-[48px] sm:max-w-[185px] lg:max-h-[55px] lg:max-w-[210px]"
-                />
-              </motion.div>
-            ))}
+          {/* THREE ROW INFINITE LOGO SLIDER */}
+
+          <div
+            className="
+            relative space-y-3
+            overflow-hidden py-4
+            sm:space-y-4 md:space-y-5
+          "
+          >
+            {Array.from({ length: 3 }, (_, rowIndex) => {
+              const rowLogos = clients.filter(
+                (_, index) => index % 3 === rowIndex,
+              );
+
+              return (
+                <div
+                  key={rowIndex}
+                  className="group flex w-full overflow-hidden"
+                >
+                  <div
+                    className={`
+                      flex w-max shrink-0 items-center
+                      gap-5 px-3
+                      sm:gap-8 sm:px-4
+                      md:gap-10 md:px-6
+                      ${
+                        rowIndex === 1
+                          ? "animate-logo-right"
+                          : "animate-logo-left"
+                      }
+                      group-hover:[animation-play-state:paused]
+                    `}
+                  >
+                    {[...rowLogos, ...rowLogos].map((client, index) => (
+                      <ClientLogo
+                        key={`${client.name}-${rowIndex}-${index}`}
+                        client={client}
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </motion.div>
 
-        {/* ================= TECHNOLOGY SECTION ================= */}
+        {/* ======================================
+            TECHNOLOGY ECOSYSTEM
+        ====================================== */}
 
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
-          className="mt-20 border-t border-gray-100 pt-14 md:mt-4 md:pt-4"
+          className="
+            mt-16 border-t border-gray-100
+            pt-12 md:mt-16 md:pt-14
+          "
         >
-          {/* Heading */}
+          {/* TECHNOLOGY HEADING */}
+
           <div className="mb-12 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-blue-600">
+            <span
+              className="
+              inline-flex items-center gap-2
+              rounded-full border border-blue-100
+              bg-blue-50 px-4 py-2
+              text-xs font-bold uppercase
+              tracking-wider text-blue-600
+            "
+            >
               <span className="h-2 w-2 rounded-full bg-blue-600" />
               Technology Ecosystem
             </span>
 
-            <h3 className="mt-6 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl md:text-4xl">
+            <h3
+              className="
+              mt-6 text-2xl font-extrabold
+              tracking-tight text-[#111827]
+              sm:text-3xl md:text-4xl
+            "
+            >
               Powered by Modern Technologies
             </h3>
 
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#4B5563] sm:text-base md:text-lg">
+            <p
+              className="
+              mx-auto mt-4 max-w-2xl
+              text-sm leading-7 text-[#4B5563]
+              sm:text-base md:text-lg
+            "
+            >
               We work with leading platforms, creative tools and modern
               technologies to build scalable, secure and high-performance
               digital solutions.
             </p>
           </div>
 
-          {/* Technology Logos */}
-          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-9 sm:gap-x-10 md:gap-x-12 lg:gap-x-14">
+          {/* TECHNOLOGY LOGOS */}
+
+          <div
+            className="
+            flex flex-wrap items-center justify-center
+            gap-x-7 gap-y-9
+            sm:gap-x-10 md:gap-x-12 lg:gap-x-14
+          "
+          >
             {technologies.map((tech, index) => (
               <motion.div
                 key={tech.name}
@@ -180,21 +369,52 @@ export default function TrustedBySection() {
                   y: -5,
                   transition: { duration: 0.3 },
                 }}
-                className="group flex min-w-[80px] flex-col items-center gap-3 sm:min-w-[95px]"
+                className="
+                  group flex min-w-[80px]
+                  flex-col items-center gap-3
+                  sm:min-w-[95px]
+                "
               >
-                {/* Brand Logo */}
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white transition-all duration-300 group-hover:shadow-lg group-hover:shadow-blue-100 md:h-16 md:w-16">
+                {/* BRAND LOGO */}
+
+                <div
+                  className="
+                  flex h-14 w-14
+                  items-center justify-center
+                  rounded-2xl bg-white
+                  transition-all duration-300
+                  group-hover:shadow-lg
+                  group-hover:shadow-blue-100
+                  md:h-16 md:w-16
+                "
+                >
                   <img
                     src={`https://cdn.simpleicons.org/${tech.slug}`}
                     alt={`${tech.name} logo`}
                     title={tech.name}
                     loading="lazy"
-                    className="h-8 w-8 object-contain opacity-90 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 md:h-9 md:w-9"
+                    className="
+                      h-8 w-8 object-contain
+                      opacity-90
+                      transition-all duration-300
+                      group-hover:scale-110
+                      group-hover:opacity-100
+                      md:h-9 md:w-9
+                    "
                   />
                 </div>
 
-                {/* Brand Name */}
-                <span className="text-center text-xs font-semibold text-gray-600 transition-colors duration-300 group-hover:text-blue-600 sm:text-sm">
+                {/* BRAND NAME */}
+
+                <span
+                  className="
+                  text-center text-xs font-semibold
+                  text-gray-600
+                  transition-colors duration-300
+                  group-hover:text-blue-600
+                  sm:text-sm
+                "
+                >
                   {tech.name}
                 </span>
               </motion.div>
