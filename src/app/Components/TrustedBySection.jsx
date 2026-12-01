@@ -21,7 +21,7 @@ const clients = [
   { name: "Suvira Tech", logo: "/Clients/logo11.jpeg" },
   { name: "Company 15", logo: "/Clients/logo15.png" },
   { name: "Company 16", logo: "/Clients/logo16.webp" },
-  { name: "Company 17", logo: "/Clients/logo17.webp" },
+
   { name: "Company 18", logo: "/Clients/logo18.webp" },
   { name: "Company 19", logo: "/Clients/logo19.webp" },
   { name: "Company 20", logo: "/Clients/logo20.png" },
