@@ -4,77 +4,58 @@ import "./TestimonialsSection.css";
 
 const testimonials = [
   {
-    text: "KidiWebTech helped us create a modern website that presents our business professionally. The design and responsive experience were excellent.",
-    name: "Business Owner",
-    handle: "Website Development",
-    initials: "BO",
-    color: "#2563EB",
-  },
-  {
-    text: "The team understood our requirements and delivered a clean, user-friendly digital experience. Communication throughout the project was helpful.",
-    name: "Startup Founder",
-    handle: "Web Development",
-    initials: "SF",
-    color: "#9333EA",
-  },
-  {
-    text: "We wanted a professional online presence for our company. The website design and mobile experience were exactly what we needed.",
-    name: "Company Director",
-    handle: "Website Design",
-    initials: "CD",
+    text: "KidiWebTech developed a professional website for ARK AQUATECH with a strong focus on aquaculture engineering and our services. They also worked on SEO optimization and targeted keywords to improve our online visibility and generate relevant business enquiries.",
+    name: "Rajesh",
+    handle: "ARK AQUATECH",
+    initials: "RA",
     color: "#0891B2",
   },
   {
-    text: "The digital marketing strategy gave us a clearer direction for our online presence. The team was supportive and professional.",
-    name: "Marketing Manager",
-    handle: "Digital Marketing",
-    initials: "MM",
-    color: "#DB2777",
+    text: "We partnered with KidiWebTech to improve the online presence of ROBO Security Services. Their team worked on website SEO, location-based keywords and security service pages to help us reach potential customers looking for security services.",
+    name: "Vijaya Raju",
+    handle: "ROBO Security Services",
+    initials: "VR",
+    color: "#2563EB",
   },
   {
-    text: "Our e-commerce website needed a better user experience. The new layout made browsing products and navigating the site much easier.",
-    name: "E-commerce Owner",
-    handle: "E-commerce Development",
-    initials: "EO",
-    color: "#16A34A",
+    text: "KidiWebTech created a modern and visually appealing website for Hip Hip Videos. We appreciated their attention to design, responsive layouts and SEO-friendly website structure. The overall digital presentation was professional.",
+    name: "Hip Hip Videos Team",
+    handle: "Video Production & Creative Services",
+    initials: "HH",
+    color: "#9333EA",
   },
   {
-    text: "We appreciated the attention to detail, modern design approach and focus on creating a website that works across devices.",
-    name: "Project Manager",
-    handle: "UI/UX Design",
-    initials: "PM",
-    color: "#D97706",
+    text: "KidiWebTech supported Époque Group with website development and SEO optimization for our luxury real estate and interiors business. Their focus on targeted keywords, service pages and search visibility helped strengthen our digital presence.",
+    name: "Époque Group Team",
+    handle: "Luxury Real Estate & Interiors",
+    initials: "EG",
+    color: "#C9A227",
   },
   {
-    text: "The development process was organised and our business requirements were understood clearly. A useful digital solution for our team.",
-    name: "Business Founder",
-    handle: "Custom Development",
-    initials: "BF",
+    text: "We appreciated the professional approach to website design and digital marketing. The team focused on creating a modern digital experience, improving online visibility and developing an SEO-friendly website structure to support business growth.",
+    name: "Yaseen",
+    handle: "D4 Interactive",
+    initials: "YA",
     color: "#4F46E5",
   },
   {
-    text: "We were looking for a better online presence and a professional website. The overall design direction was clean and modern.",
-    name: "Brand Manager",
-    handle: "Web Design",
-    initials: "BM",
-    color: "#E11D48",
-  },
-  {
-    text: "The team helped us explore automation opportunities and understand how technology could improve our business workflows.",
-    name: "Technology Lead",
-    handle: "AI & Automation",
-    initials: "TL",
+    text: "KidiWebTech understood our website design requirements and delivered a clean, responsive digital experience. Their attention to UI/UX, website structure and SEO-focused development helped us build a stronger online presence.",
+    name: "Delleve Team",
+    handle: "Website Design & Lead Generation",
+    initials: "BC",
     color: "#0D9488",
   },
 ];
 
 const columns = [
-  [testimonials[0], testimonials[1], testimonials[2]],
-  [testimonials[3], testimonials[4], testimonials[5]],
-  [testimonials[6], testimonials[7], testimonials[8]],
+  [testimonials[0], testimonials[1]],
+  [testimonials[2], testimonials[3]],
+  [testimonials[4], testimonials[5]],
 ];
 
 function ReviewCard({ review }) {
+  if (!review) return null;
+
   return (
     <article className="ln-test-card">
       <div className="ln-test-card-inner">
@@ -84,10 +65,12 @@ function ReviewCard({ review }) {
           <div className="ln-test-card-head-left">
             <span
               className="ln-test-avatar"
-              style={{ backgroundColor: review.color }}
+              style={{
+                backgroundColor: review.color || "#2563EB",
+              }}
               aria-hidden="true"
             >
-              {review.initials}
+              {review.initials || review.name?.slice(0, 2) || "KT"}
             </span>
 
             <div className="ln-test-user">
@@ -114,13 +97,15 @@ function ReviewColumn({ reviews, direction = "up", duration = 35 }) {
             ? "ln-test-col-scroll--down"
             : "ln-test-col-scroll--up"
         }`}
-        style={{ "--scroll-duration": `${duration}s` }}
+        style={{
+          "--scroll-duration": `${duration}s`,
+        }}
       >
         {[0, 1, 2].map((set) => (
           <div className="ln-test-col-set" key={set}>
             {repeatedReviews.map((review, index) => (
               <ReviewCard
-                key={`${set}-${review.initials}-${index}`}
+                key={`${set}-${review.name}-${index}`}
                 review={review}
               />
             ))}
@@ -138,11 +123,11 @@ export default function TestimonialsSection() {
         <div className="ln-test-heading">
           <span className="ln-test-eyebrow">CLIENT EXPERIENCES</span>
 
-          <h2 className="ln-test-title">Loved by businesses</h2>
+          <h2 className="ln-test-title">Trusted by Growing Businesses</h2>
 
           <p className="ln-test-description">
-            Building meaningful digital experiences through design, development
-            and technology.
+            Building meaningful digital experiences through creative design,
+            development, SEO and technology.
           </p>
         </div>
 
@@ -159,7 +144,7 @@ export default function TestimonialsSection() {
           <span>✦</span>
           <span>UI/UX DESIGN</span>
           <span>✦</span>
-          <span>DIGITAL MARKETING</span>
+          <span>SEO & DIGITAL MARKETING</span>
           <span>✦</span>
           <span>AI AUTOMATION</span>
         </div>
