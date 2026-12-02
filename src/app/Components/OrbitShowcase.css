@@ -1,0 +1,459 @@
+/* =====================================
+   KIDIWEBTECH 3D ORBIT SHOWCASE
+===================================== */
+
+.kw-orbit-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 20px 65px;
+  overflow: hidden;
+  background: #08090c;
+  color: #fff;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.kw-orbit-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 35px;
+}
+
+.kw-orbit-heading > span {
+  color: #facc15;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.kw-orbit-heading h2 {
+  margin-top: 12px;
+  font-size: clamp(28px, 4vw, 45px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.kw-orbit-heading h2 strong {
+  color: #facc15;
+}
+
+.kw-orbit-heading p {
+  margin-top: 12px;
+  color: #92949b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   OUTER FRAME
+===================================== */
+
+.kw-orbit-frame {
+  position: relative;
+  width: min(100%, 1100px);
+  height: 380px;
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(30, 45, 65, 0.32),
+      transparent 65%
+    ),
+    #050608;
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* =====================================
+   TOP LABEL
+===================================== */
+
+.kw-orbit-top-label {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #aaa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.kw-orbit-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #facc15;
+  box-shadow: 0 0 12px #facc15;
+}
+
+/* =====================================
+   3D SCENE
+===================================== */
+
+.kw-orbit-scene {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 1100px;
+  perspective-origin: 50% 45%;
+
+  transform-style: preserve-3d;
+}
+
+/* =====================================
+   ROTATING ORBIT
+===================================== */
+
+.kw-orbit-ring {
+  position: relative;
+
+  width: 310px;
+  height: 200px;
+
+  transform-style: preserve-3d;
+
+  animation: kwOrbitRotate 32s linear infinite;
+}
+
+.kw-orbit-frame:hover .kw-orbit-ring,
+.kw-orbit-frame.is-paused .kw-orbit-ring {
+  animation-play-state: paused;
+}
+
+/* =====================================
+   INDIVIDUAL PROJECT CARDS
+===================================== */
+
+.kw-orbit-card {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 310px;
+  height: 200px;
+
+  transform: rotateY(var(--card-angle)) translateZ(380px);
+
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+
+  border-radius: 12px;
+
+  text-decoration: none;
+}
+
+/* =====================================
+   IMAGE CONTAINER
+===================================== */
+
+.kw-orbit-image {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+
+  background: #151515;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(255, 255, 255, 0.035);
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.kw-orbit-card:hover .kw-orbit-image {
+  border-color: #facc15;
+
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(250, 204, 21, 0.15);
+}
+
+/* IMAGE */
+
+.kw-orbit-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.7s ease;
+}
+
+.kw-orbit-card:hover img {
+  transform: scale(1.06);
+}
+
+/* IMAGE SHADE */
+
+.kw-orbit-image-shade {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent 60%);
+}
+
+/* =====================================
+   CARD NUMBER
+===================================== */
+
+.kw-orbit-card-number {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+
+  padding: 5px 8px;
+
+  border-radius: 4px;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* =====================================
+   CARD TEXT
+===================================== */
+
+.kw-orbit-card-content {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  right: 40px;
+}
+
+.kw-orbit-card-content span {
+  display: block;
+  margin-bottom: 6px;
+
+  color: #facc15;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.kw-orbit-card-content h3 {
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* OPEN ICON */
+
+.kw-orbit-open {
+  position: absolute;
+  right: 13px;
+  bottom: 15px;
+
+  width: 27px;
+  height: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #facc15;
+
+  color: #000;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* =====================================
+   ORBIT ANIMATION
+===================================== */
+
+@keyframes kwOrbitRotate {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* =====================================
+   FRAME BOTTOM
+===================================== */
+
+.kw-orbit-frame-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+
+  width: 100%;
+  padding: 12px 18px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.1));
+
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.kw-orbit-counter {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* =====================================
+   OUTSIDE CAPTION
+===================================== */
+
+.kw-orbit-caption {
+  width: min(100%, 1100px);
+  margin: 20px auto 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.kw-orbit-caption h3 {
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.kw-orbit-caption p {
+  margin-top: 4px;
+  color: #81838a;
+  font-size: 13px;
+}
+
+.kw-orbit-caption > a {
+  color: #facc15;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1024px) {
+  .kw-orbit-frame {
+    height: 340px;
+  }
+
+  .kw-orbit-card {
+    transform: rotateY(var(--card-angle)) translateZ(320px);
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 640px) {
+  .kw-orbit-section {
+    padding: 55px 12px 45px;
+  }
+
+  .kw-orbit-heading {
+    margin-bottom: 25px;
+  }
+
+  .kw-orbit-heading h2 {
+    font-size: 29px;
+  }
+
+  .kw-orbit-heading p {
+    font-size: 11px;
+  }
+
+  .kw-orbit-frame {
+    height: 280px;
+    border-radius: 15px;
+  }
+
+  .kw-orbit-scene {
+    perspective: 800px;
+  }
+
+  .kw-orbit-ring {
+    width: 220px;
+    height: 145px;
+    animation-duration: 35s;
+  }
+
+  .kw-orbit-card {
+    width: 220px;
+    height: 145px;
+
+    transform: rotateY(var(--card-angle)) translateZ(245px);
+  }
+
+  .kw-orbit-card-content h3 {
+    font-size: 14px;
+  }
+
+  .kw-orbit-card-content {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .kw-orbit-frame-bottom {
+    padding: 10px 12px;
+  }
+
+  .kw-orbit-caption h3 {
+    font-size: 16px;
+  }
+
+  .kw-orbit-caption p {
+    font-size: 11px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-orbit-ring {
+    animation: none;
+  }
+}

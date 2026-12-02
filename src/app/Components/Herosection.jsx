@@ -486,7 +486,6 @@ import {
 /* =========================================
    KIDIWEBTECH SEO SERVICES
 ========================================= */
-
 const heroServices = [
   {
     number: "01",
@@ -494,7 +493,8 @@ const heroServices = [
     answer: "We Build It.",
     description:
       "Looking for a website development company in Hyderabad? KIDIWEBTECH creates professional, responsive and SEO-friendly business websites for companies across Telangana and Andhra Pradesh.",
-    keyword: "Website Development Company in Hyderabad",
+    keyword:
+      "Website Development Company in Hyderabad | Web Development Services",
     href: "/website-development-services",
     background: "linear-gradient(125deg,#09090B 0%,#272044 50%,#7137A8 100%)",
     accent: "#FACC15",
@@ -505,7 +505,7 @@ const heroServices = [
     answer: "We Design It.",
     description:
       "Choose KIDIWEBTECH for website designing services in Hyderabad. We create modern UI/UX designs, responsive websites and conversion-focused landing pages.",
-    keyword: "Website Designing Company in Hyderabad",
+    keyword: "Website Designing Company in Hyderabad | Web Design Services",
     href: "/services/web-development-company-hyderabad",
     background: "linear-gradient(125deg,#071426 0%,#075985 55%,#0891B2 100%)",
     accent: "#67E8F9",
@@ -516,7 +516,7 @@ const heroServices = [
     answer: "Start Selling.",
     description:
       "Get professional e-commerce website development with secure payment gateways, product management, shopping carts and mobile-friendly online stores.",
-    keyword: "E-Commerce Website Development",
+    keyword: "E-Commerce Website Development | Online Store Development",
     href: "/ecommerce-development-services",
     background: "linear-gradient(125deg,#250A30 0%,#861657 55%,#DB2777 100%)",
     accent: "#FBCFE8",
@@ -527,7 +527,7 @@ const heroServices = [
     answer: "We Build Apps.",
     description:
       "Partner with a mobile app development company in Hyderabad for custom Android, iOS and cross-platform mobile application development.",
-    keyword: "Mobile App Development Company in Hyderabad",
+    keyword: "Mobile App Development Company in Hyderabad | Android & iOS Apps",
     href: "/services/mobile-app-development-hyderabad",
     background: "linear-gradient(125deg,#052E25 0%,#047857 55%,#10B981 100%)",
     accent: "#A7F3D0",
@@ -538,7 +538,7 @@ const heroServices = [
     answer: "Rank Higher.",
     description:
       "Grow your organic traffic with SEO services in Hyderabad, including technical SEO, on-page SEO, off-page SEO, keyword research and local SEO.",
-    keyword: "SEO Services in Hyderabad",
+    keyword: "SEO Services in Hyderabad | SEO Agency & SEO Optimization",
     href: "/seo-services-hyderabad",
     background: "linear-gradient(125deg,#171044 0%,#4338CA 55%,#8B5CF6 100%)",
     accent: "#DDD6FE",
@@ -549,7 +549,8 @@ const heroServices = [
     answer: "Grow Online.",
     description:
       "KIDIWEBTECH provides digital marketing services in Hyderabad, including SEO, social media marketing, Google Ads and performance marketing.",
-    keyword: "Digital Marketing Agency in Hyderabad",
+    keyword:
+      "Digital Marketing Agency in Hyderabad | Digital Marketing Services",
     href: "/digital-marketing",
     background: "linear-gradient(125deg,#431407 0%,#C2410C 55%,#F59E0B 100%)",
     accent: "#FDE68A",
@@ -560,7 +561,8 @@ const heroServices = [
     answer: "Get Discovered.",
     description:
       "Improve your business visibility with local SEO services in Hyderabad, Google Business Profile optimization and location-based SEO across Telangana and Andhra Pradesh.",
-    keyword: "Local SEO Services in Hyderabad",
+    keyword:
+      "Local SEO Services in Hyderabad | Google Business Profile Optimization",
     href: "/local-seo-services-hyderabad",
     background: "linear-gradient(125deg,#082F49 0%,#0369A1 55%,#4F46E5 100%)",
     accent: "#BAE6FD",
@@ -571,13 +573,13 @@ const heroServices = [
     answer: "Automate Smarter.",
     description:
       "Looking for AI automation services in Hyderabad? KIDIWEBTECH helps businesses automate workflows, integrate AI-powered tools, streamline operations and improve productivity with intelligent business automation solutions.",
-    keyword: "AI Automation Services in Hyderabad",
+    keyword:
+      "AI Automation Services in Hyderabad | Business Process Automation",
     href: "/ai-automation",
     background: "linear-gradient(125deg,#18181B 0%,#713F12 55%,#CA8A04 100%)",
     accent: "#FDE047",
   },
 ];
-
 /* =========================================
    MAIN HERO COMPONENT
 ========================================= */
@@ -825,10 +827,10 @@ export default function Hero() {
           transition={{ duration: 0.9 }}
           className="text-5xl font-black leading-[0.98] tracking-[-0.055em] sm:text-7xl md:text-8xl lg:text-[100px]"
         >
-          <span className="block">GROW YOUR BUSINESS.</span>
+          <span className="block">WEBSITE DEVELOPMENT</span>
 
-          <span className="mt-2 block text-yellow-300">
-            GO DIGITAL WITH US.
+          <span className="mt-3 block text-yellow-300">
+            COMPANY IN HYDERABAD.
           </span>
         </motion.h1>
 
@@ -836,12 +838,39 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.7 }}
-          className="mx-auto mt-7 max-w-2xl text-sm leading-7 text-white/85 sm:text-base"
+          className="mx-auto mt-7 max-w-3xl text-sm leading-7 text-white/85 sm:text-base"
         >
-          KIDIWEBTECH is a website development and digital marketing company in
-          Hyderabad, helping businesses across Telangana and Andhra Pradesh grow
-          through web design, SEO, mobile apps and digital marketing.
+          KIDIWEBTECH is a Hyderabad-based website development and digital
+          marketing agency providing professional website designing, custom web
+          development, SEO services, local SEO, Google Ads, PPC campaigns,
+          mobile app development and AI automation solutions for businesses
+          across Hyderabad, Telangana and Andhra Pradesh.
         </motion.p>
+        {/* SEO SUPPORTING KEYWORDS */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.7 }}
+          className="mx-auto mt-5 flex max-w-4xl flex-wrap justify-center gap-2"
+        >
+          {[
+            "Web Development Hyderabad",
+            "Website Design Hyderabad",
+            "SEO Agency Hyderabad",
+            "Digital Marketing Hyderabad",
+            "PPC Services Hyderabad",
+            "Local SEO Hyderabad",
+            "Mobile App Development",
+            "AI Automation",
+          ].map((keyword) => (
+            <span
+              key={keyword}
+              className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[10px] font-medium text-white/70 transition hover:border-yellow-400 hover:text-yellow-300 sm:text-xs"
+            >
+              {keyword}
+            </span>
+          ))}
+        </motion.div>
       </div>
 
       {/* =====================================

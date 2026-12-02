@@ -490,3 +490,462 @@ body {
     animation: none;
   }
 }
+
+/* =====================================
+   KIDIWEBTECH SERVICES SECTION
+===================================== */
+
+.kw-services-section {
+  position: relative;
+  width: 100%;
+  min-height: 850px;
+  padding: 90px 20px 65px;
+  overflow: hidden;
+  background: #030303;
+  color: #ffffff;
+  perspective: 1500px;
+}
+
+/* BACKGROUND LIGHT */
+
+.kw-services-section::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 400px;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(37, 99, 235, 0.13),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.kw-services-header {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 15px;
+}
+
+.kw-section-label {
+  display: inline-block;
+  color: #facc15;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.kw-services-header h2 {
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.kw-services-header h2 span {
+  color: #facc15;
+}
+
+.kw-services-header p {
+  margin: 18px auto 0;
+  max-width: 580px;
+  color: #999;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   CAROUSEL STAGE
+===================================== */
+
+.kw-carousel-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 450px;
+  margin: 15px auto 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+
+  transform-style: preserve-3d;
+}
+
+/* ROTATING CIRCLE */
+
+.kw-carousel-orbit {
+  position: relative;
+  width: 250px;
+  height: 245px;
+
+  transform-style: preserve-3d;
+
+  animation: kwCircularRotation 38s linear infinite;
+}
+
+/* PAUSE ON HOVER */
+
+.kw-carousel-stage:hover .kw-carousel-orbit {
+  animation-play-state: paused;
+}
+
+/* =====================================
+   SERVICE CARDS
+===================================== */
+
+.kw-service-card {
+  position: absolute;
+  inset: 0;
+
+  width: 250px;
+  height: 245px;
+
+  transform: rotateY(var(--angle)) translateZ(430px);
+
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.035)
+  );
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  overflow: hidden;
+}
+
+/* CARD COLOR GLOW */
+
+.kw-service-card::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: -90px;
+  right: -50px;
+
+  background: var(--card-color);
+  filter: blur(75px);
+  opacity: 0.35;
+}
+
+/* CARD INNER */
+
+.kw-service-card-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================================
+   CARD TOP
+===================================== */
+
+.kw-service-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+
+.kw-service-number {
+  color: #999;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.kw-service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid var(--card-color);
+  border-radius: 11px;
+
+  background: color-mix(in srgb, var(--card-color) 12%, transparent);
+
+  font-size: 19px;
+
+  box-shadow: 0 0 20px color-mix(in srgb, var(--card-color) 20%, transparent);
+}
+
+/* TITLE */
+
+.kw-service-card h3 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 850;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+/* DESCRIPTION */
+
+.kw-service-description {
+  color: #b7b7b7;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 13px;
+}
+
+/* =====================================
+   FEATURES
+===================================== */
+
+.kw-service-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: auto;
+}
+
+.kw-service-features span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px 7px;
+
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.055);
+
+  color: #c9c9c9;
+  font-size: 8px;
+}
+
+.kw-service-features i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--card-color);
+}
+
+/* =====================================
+   EXPLORE LINK
+===================================== */
+
+.kw-service-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 17px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  color: var(--card-color);
+  font-size: 11px;
+  font-weight: 800;
+
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.kw-service-link span {
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.kw-service-link:hover span {
+  transform: translate(4px, -3px);
+}
+
+/* =====================================
+   360 DEGREE INFINITE ROTATION
+===================================== */
+
+@keyframes kwCircularRotation {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* =====================================
+   BOTTOM CTA
+===================================== */
+
+.kw-services-footer {
+  position: relative;
+  z-index: 5;
+
+  max-width: 1000px;
+  margin: 20px auto 0;
+  padding: 25px 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(15px);
+}
+
+.kw-footer-label {
+  display: block;
+  color: #facc15;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.kw-services-footer h3 {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 800;
+}
+
+.kw-contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+
+  flex-shrink: 0;
+
+  padding: 14px 22px;
+
+  border-radius: 50px;
+  background: #facc15;
+
+  color: #000;
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration: none;
+
+  transition: 0.3s ease;
+}
+
+.kw-contact-button:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+}
+
+.kw-contact-button span {
+  font-size: 19px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1024px) {
+  .kw-carousel-stage {
+    perspective: 1100px;
+  }
+
+  .kw-service-card {
+    transform: rotateY(var(--angle)) translateZ(340px);
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 640px) {
+  .kw-services-section {
+    min-height: 700px;
+    padding: 65px 12px 40px;
+  }
+
+  .kw-services-header h2 {
+    font-size: 34px;
+    letter-spacing: -1.5px;
+  }
+
+  .kw-services-header p {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+
+  .kw-carousel-stage {
+    height: 380px;
+    perspective: 850px;
+  }
+
+  .kw-carousel-orbit {
+    width: 210px;
+    height: 225px;
+    animation-duration: 36s;
+  }
+
+  .kw-service-card {
+    width: 210px;
+    height: 225px;
+
+    transform: rotateY(var(--angle)) translateZ(250px);
+  }
+
+  .kw-service-card-content {
+    padding: 16px;
+  }
+
+  .kw-service-card h3 {
+    font-size: 17px;
+  }
+
+  .kw-service-description {
+    font-size: 10px;
+  }
+
+  .kw-services-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .kw-contact-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-carousel-orbit {
+    animation: none;
+  }
+}

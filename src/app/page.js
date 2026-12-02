@@ -20,69 +20,76 @@ import AIAgentSection from "./Components/AIAgentSection";
 import BrandHero from "./Components/BrandHero";
 
 import KidiFeaturesSection from "./Components/KidiFeaturesSection";
+import OrbitShowcase from "./Components/OrbitShowcase";
+
+/* =========================================================
+   HOMEPAGE SEO METADATA
+========================================================= */
 
 /* =========================================================
    HOMEPAGE SEO METADATA
 ========================================================= */
 
 export const metadata = {
-  title: "Website Development & SEO Agency in Hyderabad | KidiWebTech",
+  metadataBase: new URL("https://www.kidiwebtech.com"),
+
+  title: "Website Development Company in Hyderabad | KidiWebTech",
 
   description:
-    "KidiWebTech is a Hyderabad-based website development and digital marketing company offering website design, Next.js development, React development, SEO, local SEO and digital marketing services.",
+    "Looking for a website development company in Hyderabad? KidiWebTech offers professional website design, custom web development, Next.js, React, SEO, digital marketing and mobile app development services.",
 
   keywords: [
     "KidiWebTech",
     "website development company in Hyderabad",
-    "web development company Hyderabad",
-    "website design company Hyderabad",
-    "SEO services Hyderabad",
-    "digital marketing agency Hyderabad",
-    "website development services",
-    "custom website development",
-    "business website development",
+    "web development company in Hyderabad",
+    "website designing company in Hyderabad",
+    "website design services in Hyderabad",
+    "web development services in Hyderabad",
+    "SEO services in Hyderabad",
+    "SEO agency in Hyderabad",
+    "digital marketing agency in Hyderabad",
+    "digital marketing services in Hyderabad",
+    "PPC services in Hyderabad",
+    "Google Ads agency in Hyderabad",
+    "local SEO services in Hyderabad",
+    "mobile app development company in Hyderabad",
     "ecommerce website development",
+    "custom website development",
     "Next.js development company",
     "React.js development company",
-    "SEO agency",
-    "local SEO services",
-    "technical SEO services",
-    "Google Ads management",
-    "lead generation services",
-    "website development company India",
-    "digital marketing agency India",
-    "website design company UAE",
-    "SEO services UAE",
+    "AI automation services",
+    "website development company in Telangana",
+    "website development company in India",
   ],
 
   alternates: {
-    canonical: "https://www.kidiwebtech.com/",
+    canonical: "/",
   },
 
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.kidiwebtech.com/",
+    url: "/",
     siteName: "KidiWebTech",
-    title: "Website Development & SEO Agency in Hyderabad | KidiWebTech",
+    title: "Website Development Company in Hyderabad | KidiWebTech",
     description:
-      "Website development, SEO and digital marketing solutions for businesses in Hyderabad, across India and the UAE.",
+      "Professional website development, website design, SEO and digital marketing services in Hyderabad. Build your business online with KidiWebTech.",
     images: [
       {
-        url: "https://www.kidiwebtech.com/og-image.jpg",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "KidiWebTech Website Development and SEO Services",
+        alt: "KidiWebTech Website Development and Digital Marketing Agency",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Website Development & SEO Agency | KidiWebTech",
+    title: "Website Development Company in Hyderabad | KidiWebTech",
     description:
-      "Website design, web development, SEO and digital marketing services by KidiWebTech.",
-    images: ["https://www.kidiwebtech.com/og-image.jpg"],
+      "Website design, web development, SEO and digital marketing services in Hyderabad by KidiWebTech.",
+    images: ["/og-image.jpg"],
   },
 
   robots: {
