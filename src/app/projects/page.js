@@ -1,42 +1,28 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ExternalLink,
-  ArrowUpRight,
-  Sparkles,
-  Code2,
-  Globe2,
-} from "lucide-react";
-
-// ==========================================
-// ANIMATION VARIANTS
-// ==========================================
+import { ExternalLink, ArrowUpRight, Globe2 } from "lucide-react";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
+  hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0 },
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 45 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.65,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-// ==========================================
-// MAIN PROJECTS PAGE
-// ==========================================
-
 export default function ProjectsPage() {
+  const [flippedCards, setFlippedCards] = useState({});
+
+  const handleCardFlip = (slug) => {
+    if (window.matchMedia("(hover: none)").matches) {
+      setFlippedCards((prev) => ({
+        ...prev,
+        [slug]: !prev[slug],
+      }));
+    }
+  };
+
   const projects = [
     {
       title: "AIFA Solutions Website",
@@ -344,223 +330,179 @@ export default function ProjectsPage() {
   ];
 
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-      {/* ======================================
-          HERO SECTION
-      ====================================== */}
+    <main className="min-h-screen overflow-hidden bg-white text-[#0F172A]">
+      {/* ================= HERO SECTION ================= */}
 
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50 px-5 py-24 text-center sm:px-8 lg:py-32">
-        <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-blue-300/20 blur-[110px]" />
+      <section className="relative overflow-hidden px-6 py-20 text-center md:py-28">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-cyan-50" />
 
-        <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-cyan-300/25 blur-[110px]" />
+        <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" />
+
+        <div className="absolute -bottom-10 -right-20 h-72 w-72 rounded-full bg-cyan-300/20 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-blue-600 shadow-sm backdrop-blur"
-          >
-            <Sparkles size={15} />
-            Digital Excellence & Innovation
-          </motion.div>
-
           <motion.h1
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            transition={{ duration: 0.8 }}
-            className="text-4xl font-black leading-[1.15] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+            transition={{ duration: 0.7 }}
+            className="text-4xl font-black leading-tight tracking-tight sm:text-5xl md:text-7xl"
           >
-            Our
-            <span className="block bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
+            Our{" "}
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#06B6D4] bg-clip-text text-transparent">
               Projects Showcase
             </span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.7 }}
-            className="mx-auto mt-7 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg md:text-xl"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mx-auto mt-7 max-w-3xl text-base leading-8 text-gray-600 sm:text-lg md:text-xl"
           >
             Modern websites, scalable web applications, SEO-friendly platforms,
             and premium digital experiences built using the latest technologies.
           </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.7 }}
-            className="mt-10 flex flex-wrap items-center justify-center gap-4"
-          >
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
-            >
-              Explore Our Work
-              <ArrowUpRight size={18} />
-            </a>
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-bold text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:text-blue-600"
-            >
-              Start a Project
-            </Link>
-          </motion.div>
         </div>
       </section>
 
-      {/* ======================================
-          PROJECT SHOWCASE
-      ====================================== */}
+      {/* ================= PROJECT SHOWCASE ================= */}
 
       <section
         id="projects"
-        className="relative overflow-hidden bg-[#F8FAFC] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+        className="relative bg-[#F8FAFC] px-5 py-16 sm:px-8 md:px-12 lg:px-16 lg:py-24"
       >
-        <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-200/30 blur-[110px]" />
-
-        <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-cyan-200/30 blur-[110px]" />
-
-        <div className="relative z-10 mx-auto max-w-7xl">
-          {/* Section Heading */}
+        <div className="mx-auto max-w-[1600px]">
+          {/* SECTION HEADING */}
 
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true }}
             variants={fadeUp}
-            transition={{ duration: 0.7 }}
-            className="mb-14 text-center"
+            transition={{ duration: 0.6 }}
+            className="mb-12 text-center md:mb-16"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-blue-600" />
+            <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
               Our Recent Work
             </span>
 
-            <h2 className="mt-6 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Projects That Make
-              <span className="block bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                An Impact
-              </span>
+            <h2 className="mt-5 text-3xl font-black text-slate-900 sm:text-4xl md:text-5xl">
+              Explore Our Digital Projects
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
-              Explore our digital projects, innovative websites and business
-              solutions built with modern technologies.
+              Discover our website designs and digital solutions created for
+              businesses across different industries.
             </p>
-
-            <div className="mt-8 flex items-center justify-center gap-3 text-sm font-semibold text-slate-500">
-              <Globe2 size={18} className="text-blue-500" />
-              {projects.length} Digital Projects
-              <span className="h-1 w-1 rounded-full bg-slate-300" />
-              <Code2 size={18} className="text-cyan-500" />
-              Modern Technologies
-            </div>
           </motion.div>
 
-          {/* Project Cards */}
+          {/* TWO CARDS PER ROW */}
 
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
             {projects.map((proj, index) => (
               <motion.article
                 key={proj.slug}
-                variants={cardVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.12 }}
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  delay: (index % 3) * 0.1,
+                  duration: 0.65,
+                  delay: (index % 2) * 0.12,
                 }}
-                whileHover={{ y: -9 }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-slate-200/80 bg-white shadow-[0_8px_35px_rgba(15,23,42,0.045)] transition-all duration-500 hover:border-blue-200 hover:shadow-[0_25px_65px_rgba(37,99,235,0.13)]"
+                onClick={() => handleCardFlip(proj.slug)}
+                className="project-flip-container group"
               >
-                {/* Project Image */}
+                <div
+                  className={`project-flip-inner ${
+                    flippedCards[proj.slug] ? "is-flipped" : ""
+                  }`}
+                >
+                  {/* FRONT SIDE: WEBSITE SCREENSHOT */}
 
-                <div className="relative overflow-hidden bg-slate-100">
-                  <Image
-                    src={proj.image}
-                    alt={`${proj.title} - Website project by KIDIWEBTECH`}
-                    width={700}
-                    height={450}
-                    className="h-56 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 sm:h-60"
-                  />
+                  <div className="project-flip-front overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div className="relative h-full w-full overflow-hidden">
+                      <Image
+                        src={proj.image}
+                        alt={`${proj.title} website preview`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
 
-                  {/* Category */}
+                      <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/90 px-4 py-2 text-xs font-bold text-blue-700 shadow-sm backdrop-blur">
+                        Website Preview
+                      </span>
 
-                  <span className="absolute left-4 top-4 max-w-[85%] rounded-full border border-white/30 bg-white/95 px-4 py-2 text-[10px] font-bold tracking-wide text-blue-700 shadow-lg backdrop-blur-md sm:text-xs">
-                    {proj.category}
-                  </span>
+                      <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+                        <span className="text-sm font-bold text-white sm:text-base">
+                          {proj.title}
+                        </span>
 
-                  {/* Project Number */}
-
-                  <span className="absolute bottom-4 left-4 rounded-lg border border-white/20 bg-black/30 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
-                    PROJECT {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  {/* External Icon */}
-
-                  <Link
-                    href={proj.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${proj.title} website`}
-                    className="absolute bottom-4 right-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full border border-white/30 bg-white/95 text-blue-600 opacity-0 shadow-xl backdrop-blur transition-all duration-300 hover:bg-blue-600 hover:text-white group-hover:translate-y-0 group-hover:opacity-100"
-                  >
-                    <ExternalLink size={19} />
-                  </Link>
-                </div>
-
-                {/* Project Content */}
-
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <span className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                    Featured Project
-                  </span>
-
-                  <h3 className="text-xl font-extrabold tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-blue-600 sm:text-2xl">
-                    {proj.title}
-                  </h3>
-
-                  <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-500">
-                    {proj.description}
-                  </p>
-
-                  {/* Technologies */}
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {proj.tools.map((tool, i) => (
-                      <motion.span
-                        key={i}
-                        whileHover={{ y: -3 }}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-600 transition-all duration-300 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
-                      >
-                        {tool}
-                      </motion.span>
-                    ))}
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-blue-600">
+                          <ArrowUpRight size={20} />
+                        </span>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Bottom Button */}
+                  {/* BACK SIDE: PROJECT DETAILS */}
 
-                  <div className="mt-auto pt-7">
-                    <div className="mb-5 h-px w-full bg-slate-100" />
+                  <div className="project-flip-back overflow-hidden rounded-2xl border border-blue-400/30 bg-gradient-to-br from-[#071B35] via-[#102D50] to-[#075985] shadow-xl">
+                    <div className="relative flex h-full flex-col items-center justify-center overflow-hidden px-5 py-8 text-center sm:px-8">
+                      {/* Background effects */}
 
-                    <Link
-                      href={proj.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/25"
-                    >
-                      Explore Project
-                      <ExternalLink
-                        size={17}
-                        className="transition-transform duration-300 group-hover/btn:translate-x-1"
-                      />
-                    </Link>
+                      <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
+
+                      <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-blue-500/30 blur-3xl" />
+
+                      <div className="relative z-10">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-cyan-300">
+                          <Globe2 size={30} />
+                        </div>
+
+                        <span className="mt-6 block text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">
+                          Featured Project
+                        </span>
+
+                        <h3 className="mt-4 text-2xl font-black text-white sm:text-3xl">
+                          {proj.title}
+                        </h3>
+
+                        <p className="mt-3 text-sm leading-6 text-blue-100/80">
+                          {proj.category}
+                        </p>
+
+                        {/* Technologies */}
+
+                        <div className="mt-6 flex flex-wrap justify-center gap-2">
+                          {proj.tools.slice(0, 4).map((tool) => (
+                            <span
+                              key={tool}
+                              className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white"
+                            >
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Website button */}
+
+                        <Link
+                          href={proj.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:scale-105"
+                        >
+                          View Website
+                          <ExternalLink size={18} />
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </motion.article>
@@ -569,55 +511,124 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ======================================
-          CTA SECTION
-      ====================================== */}
+      {/* ================= CTA SECTION ================= */}
 
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50 px-5 py-24 text-center sm:px-8 lg:py-32">
-        <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-blue-300/20 blur-[100px]" />
+      <section className="relative overflow-hidden bg-gradient-to-r from-blue-50 to-cyan-50 px-6 py-20 text-center md:py-28">
+        <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" />
 
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-cyan-300/20 blur-[100px]" />
+        <div className="absolute -bottom-10 -right-20 h-72 w-72 rounded-full bg-cyan-300/20 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-4xl">
+          <motion.h2
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl md:text-6xl"
+          >
+            Want a Website Like This?
+          </motion.h2>
+
+          <motion.p
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-600 sm:text-lg"
+          >
+            We build modern websites, SEO-friendly platforms, and digital
+            solutions that help businesses grow online.
+          </motion.p>
+
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mt-9"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-blue-600 shadow-sm">
-              <Sparkles size={15} />
-              Let's Build Something Great
-            </span>
-
-            <h2 className="mt-7 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-6xl">
-              Want a Website
-              <span className="block bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                Like This?
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-slate-600 sm:text-lg">
-              We build modern websites, SEO-friendly platforms and digital
-              solutions that help businesses grow online.
-            </p>
-
-            <div className="mt-10">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-9 py-4 text-base font-bold text-white shadow-xl shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/30"
-              >
-                Start Your Project
-                <ArrowUpRight
-                  size={20}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
-            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-8 py-4 text-base font-bold text-white shadow-xl shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-2xl sm:px-10 sm:text-lg"
+            >
+              Start Your Project
+              <ArrowUpRight size={20} />
+            </Link>
           </motion.div>
         </div>
       </section>
+
+      {/* ================= 3D FLIP CARD CSS ================= */}
+
+      <style jsx global>{`
+        .project-flip-container {
+          perspective: 1400px;
+          min-width: 0;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .project-flip-inner {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 2 / 1;
+          min-height: 230px;
+          transform-style: preserve-3d;
+          -webkit-transform-style: preserve-3d;
+          transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.25, 1);
+          will-change: transform;
+        }
+
+        .project-flip-container:hover .project-flip-inner,
+        .project-flip-inner.is-flipped {
+          transform: rotateY(180deg);
+        }
+
+        .project-flip-front,
+        .project-flip-back {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
+        }
+
+        .project-flip-front {
+          transform: rotateY(0deg);
+        }
+
+        .project-flip-back {
+          transform: rotateY(180deg);
+        }
+
+        @media (max-width: 640px) {
+          .project-flip-inner {
+            aspect-ratio: 4 / 3;
+            min-height: 250px;
+          }
+        }
+
+        @media (hover: none) {
+          .project-flip-container:hover .project-flip-inner {
+            transform: none;
+          }
+
+          .project-flip-container:hover .project-flip-inner.is-flipped {
+            transform: rotateY(180deg);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .project-flip-inner {
+            transition: none;
+          }
+        }
+      `}</style>
     </main>
   );
 }
