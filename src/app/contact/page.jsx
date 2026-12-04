@@ -74,10 +74,10 @@ ${message}
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message);
+        throw new Error(result.message || "Failed to submit enquiry");
       }
 
-      alert("✅ Message Sent Successfully!");
+      alert("Thank you! Your enquiry has been submitted successfully.");
 
       setFormData({
         name: "",
@@ -87,8 +87,8 @@ ${message}
         message: "",
       });
     } catch (error) {
-      console.error(error);
-      alert("❌ Failed To Send Message");
+      console.error("Contact Form Error:", error);
+      alert(error.message || "Failed to submit enquiry. Please try again.");
     } finally {
       setLoading(false);
     }

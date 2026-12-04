@@ -1,12 +1,33 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { createClient } from "@supabase/supabase-js";
+
+export const runtime = "nodejs";
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY,
+  {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  },
+);
 
 export async function POST(request) {
   try {
-    const { name, email, mobile, service, message } = await request.json();
+    const body = await request.json();
 
-    // Validate fields
-    if (!name || !email || !mobile || !service || !message) {
+    const { name, email, mobile, service, message } = body;
+
+    // Validate required fields
+    if (
+      !name?.trim() ||
+      !email?.trim() ||
+      !mobile?.trim() ||
+      !service?.trim() ||
+      !message?.trim()
+    ) {
       return NextResponse.json(
         {
           success: false,
@@ -16,100 +37,61 @@ export async function POST(request) {
       );
     }
 
-    // Check Gmail environment variables
-    if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
-      console.error("Gmail environment variables are missing");
+    // Validate email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email.trim())) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please enter a valid email address",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Insert enquiry into Supabase
+    const { data, error } = await supabase
+      .from("contact_enquiries")
+      .insert([
+        {
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          mobile: mobile.trim(),
+          service: service.trim(),
+          message: message.trim(),
+        },
+      ])
+      .select("id")
+      .single();
+
+    if (error) {
+      console.error("Supabase Contact Error:", error);
 
       return NextResponse.json(
         {
           success: false,
-          message: "Email configuration is missing",
+          message: "Failed to save your enquiry",
         },
         { status: 500 },
       );
     }
 
-    // Gmail SMTP
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD,
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Your enquiry has been submitted successfully!",
+        enquiryId: data.id,
       },
-    });
-
-    // Verify Gmail SMTP connection
-    await transporter.verify();
-
-    // Send enquiry
-    await transporter.sendMail({
-      from: `"KIDIWEBTECH Website" <${process.env.GMAIL_USER}>`,
-      to: process.env.GMAIL_USER,
-      replyTo: email,
-      subject: `New Inquiry - ${service}`,
-
-      text: `
-New Business Inquiry
-
-Name: ${name}
-Email: ${email}
-Mobile: ${mobile}
-Service: ${service}
-
-Project Details:
-${message}
-      `,
-
-      html: `
-        <div style="font-family: Arial, sans-serif; line-height: 1.6;">
-
-          <h2 style="margin-bottom: 20px;">
-            🚀 New Business Inquiry
-          </h2>
-
-          <p>
-            <strong>Name:</strong> ${name}
-          </p>
-
-          <p>
-            <strong>Email:</strong> ${email}
-          </p>
-
-          <p>
-            <strong>Mobile:</strong> ${mobile}
-          </p>
-
-          <p>
-            <strong>Service:</strong> ${service}
-          </p>
-
-          <h3>Project Details</h3>
-
-          <p>
-            ${message.replace(/\n/g, "<br>")}
-          </p>
-
-          <hr />
-
-          <p>
-            <strong>Sent from KIDIWEBTECH website contact form</strong>
-          </p>
-
-        </div>
-      `,
-    });
-
-    return NextResponse.json({
-      success: true,
-      message: "Message sent successfully",
-    });
+      { status: 201 },
+    );
   } catch (error) {
-    console.error("Gmail Email Error:", error);
+    console.error("Contact API Error:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message: "Failed to send email",
+        message: "Something went wrong. Please try again.",
       },
       { status: 500 },
     );
