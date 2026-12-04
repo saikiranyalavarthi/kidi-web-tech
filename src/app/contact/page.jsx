@@ -488,7 +488,7 @@ ${message}
                       cursor-pointer
                     "
                   >
-                    {loading ? "Sending..." : "Submit via Email"}
+                    {loading ? "Sending..." : "Submit Enquiry"}
 
                     <ArrowRight
                       size={18}
