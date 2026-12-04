@@ -14,8 +14,8 @@ export default function WebsiteDesignCompanyIndiaPage() {
         <p className="text-black max-w-3xl mx-auto text-lg">
           Partner with one of India's leading website design companies to build
           visually stunning, high-performance websites engineered to rank on
-          Google, engage your audience, and convert visitors into customers —
-          not off-the-shelf templates that look like everyone else's.
+          Google, engage your audience, and convert visitors into customers not
+          off-the-shelf templates that look like everyone else's.
         </p>
         <nav className="mt-6 text-sm text-gray-500">
           <Link href="/">Home</Link>
@@ -59,7 +59,7 @@ export default function WebsiteDesignCompanyIndiaPage() {
             </p>
           </div>
           <Image
-       src="/SEO/websiteimage3.jpg"
+            src="/SEO/websiteimage3.jpg"
             alt="Website Design Company India"
             width={600}
             height={400}
