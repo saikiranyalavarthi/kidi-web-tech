@@ -335,10 +335,12 @@ export default function TrustedBySection() {
 
           {/* THREE ROW INFINITE LOGO SLIDER */}
 
+          {/* THREE ROW INFINITE LOGO SLIDER */}
+
           <div className="relative w-full space-y-3 overflow-hidden py-5 sm:space-y-4 sm:py-7 md:space-y-5">
-            {Array.from({ length: 3 }, (_, rowIndex) => {
+            {Array.from({ length: 2 }, (_, rowIndex) => {
               const rowLogos = clients.filter(
-                (_, index) => index % 3 === rowIndex,
+                (_, index) => index % 2 === rowIndex,
               );
 
               return (
@@ -348,17 +350,13 @@ export default function TrustedBySection() {
                 >
                   <div
                     className={`
-                      flex w-max shrink-0 items-center
-                      gap-3 px-2
-                      sm:gap-5 sm:px-3
-                      md:gap-6 md:px-4
-                      ${
-                        rowIndex === 1
-                          ? "animate-logo-right"
-                          : "animate-logo-left"
-                      }
-                      group-hover:[animation-play-state:paused]
-                    `}
+            flex w-max shrink-0 items-center
+            gap-3 px-2
+            sm:gap-5 sm:px-3
+            md:gap-6 md:px-4
+            ${rowIndex === 1 ? "animate-logo-right" : "animate-logo-left"}
+            group-hover:[animation-play-state:paused]
+          `}
                   >
                     {[...rowLogos, ...rowLogos].map((client, index) => (
                       <ClientLogo
