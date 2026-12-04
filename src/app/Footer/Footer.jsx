@@ -22,7 +22,40 @@ const quickLinks = [
   { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
-
+const industries = [
+  {
+    name: "Real Estate",
+    href: "/industries/real-estate-digital-marketing-services",
+  },
+  {
+    name: "Healthcare",
+    href: "/industries/healthcare-digital-marketing-services",
+  },
+  {
+    name: "Ecommerce",
+    href: "/industries/ecommerce-marketing-services",
+  },
+  {
+    name: "Education",
+    href: "/industries/education-marketing-services",
+  },
+  {
+    name: "Startups",
+    href: "/industries/startup-digital-marketing-services",
+  },
+  {
+    name: "Hospitality",
+    href: "/industries/hospitality-digital-marketing-services",
+  },
+  {
+    name: "Finance & Fintech",
+    href: "/industries/fintech-digital-marketing-services",
+  },
+  {
+    name: "SaaS",
+    href: "/industries/saas-marketing-services",
+  },
+];
 const services = [
   { name: "SEO Services", href: "/technical-seo-services" },
   { name: "Website Development", href: "/website-development-services" },
@@ -135,7 +168,7 @@ export default function Footer() {
         </motion.div>
 
         {/* MAIN GRID */}
-        <div className="grid grid-cols-1 gap-12 border-b border-gray-200 pb-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        <div className="grid grid-cols-1 gap-12 border-b border-gray-200 pb-16 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
           {/* BRAND */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -196,6 +229,32 @@ export default function Footer() {
                   >
                     <span className="h-1 w-1 rounded-full bg-gray-400 transition group-hover:bg-black" />
                     {item.name}
+                    <ArrowUpRight
+                      size={13}
+                      className="opacity-0 transition group-hover:opacity-100"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* INDUSTRIES */}
+          <div>
+            <h3 className="flex items-center gap-3 text-lg font-bold tracking-wide text-gray-950">
+              <span className="h-5 w-1 rounded-full bg-black" />
+              Industries We Serve
+            </h3>
+
+            <ul className="mt-8 space-y-5">
+              {industries.map((industry) => (
+                <li key={industry.href}>
+                  <Link
+                    href={industry.href}
+                    className="group inline-flex items-center gap-2 text-sm text-gray-600 transition duration-300 hover:translate-x-1 hover:text-black"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-gray-400 transition group-hover:bg-black" />
+                    {industry.name}
                     <ArrowUpRight
                       size={13}
                       className="opacity-0 transition group-hover:opacity-100"

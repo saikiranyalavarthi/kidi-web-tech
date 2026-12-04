@@ -23,6 +23,8 @@ import {
   X,
   MessageCircle,
 } from "lucide-react";
+
+import ContactPopup from "./ContactPopup";
 const navItems = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
@@ -113,7 +115,7 @@ const navItems = [
   },
 
   {
-    name: "Development & Design",
+    name: " Design",
     href: "/web-development-company",
     sub: [
       // 🌐 CORE DEVELOPMENT (GLOBAL)
@@ -162,7 +164,7 @@ const navItems = [
       },
       {
         name: "Website Design Company Hyderabad",
-        href: "/services//website-design-company-hyderabad",
+        href: "/services/website-design-company-hyderabad",
       },
       {
         name: "WordPress Development Company Hyderabad",
@@ -278,46 +280,46 @@ const navItems = [
   // },
 
   // 🔹 INDUSTRIES (HIGH SEO TRAFFIC PAGES 💰)
-  {
-    name: "Industries",
-    href: "/industries",
-    sub: [
-      {
-        name: "Real Estate Digital Marketing",
-        href: "/industries/real-estate-digital-marketing-services",
-      },
-      {
-        name: "Healthcare Digital Marketing",
-        href: "/industries/healthcare-digital-marketing-services",
-      },
-      {
-        name: "Ecommerce Marketing Services",
-        href: "/industries/ecommerce-marketing-services",
-      },
-      {
-        name: "Education Marketing Services",
-        href: "/industries/education-marketing-services",
-      },
-      {
-        name: "Startup Digital Marketing",
-        href: "/industries/startup-digital-marketing-services",
-      },
+  // {
+  //   name: "Industries",
+  //   href: "/industries",
+  //   sub: [
+  //     {
+  //       name: "Real Estate Digital Marketing",
+  //       href: "/industries/real-estate-digital-marketing-services",
+  //     },
+  //     {
+  //       name: "Healthcare Digital Marketing",
+  //       href: "/industries/healthcare-digital-marketing-services",
+  //     },
+  //     {
+  //       name: "Ecommerce Marketing Services",
+  //       href: "/industries/ecommerce-marketing-services",
+  //     },
+  //     {
+  //       name: "Education Marketing Services",
+  //       href: "/industries/education-marketing-services",
+  //     },
+  //     {
+  //       name: "Startup Digital Marketing",
+  //       href: "/industries/startup-digital-marketing-services",
+  //     },
 
-      // 🔥 EXTRA HIGH-SEARCH INDUSTRIES
-      {
-        name: "Hospitality Marketing",
-        href: "/industries/hospitality-digital-marketing-services",
-      },
-      {
-        name: "Finance & Fintech Marketing",
-        href: "/industries/fintech-digital-marketing-services",
-      },
-      {
-        name: "SaaS Marketing",
-        href: "/industries/saas-marketing-services",
-      },
-    ],
-  },
+  //     // 🔥 EXTRA HIGH-SEARCH INDUSTRIES
+  //     {
+  //       name: "Hospitality Marketing",
+  //       href: "/industries/hospitality-digital-marketing-services",
+  //     },
+  //     {
+  //       name: "Finance & Fintech Marketing",
+  //       href: "/industries/fintech-digital-marketing-services",
+  //     },
+  //     {
+  //       name: "SaaS Marketing",
+  //       href: "/industries/saas-marketing-services",
+  //     },
+  //   ],
+  // },
 
   // // 🔹 RESOURCES (CONVERSION + TRUST BUILDING)
   // {
@@ -369,6 +371,7 @@ const navItems = [
 
   { name: "Contact", href: "/contact" },
 ];
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -502,6 +505,22 @@ export default function Navbar() {
             ))}
           </ul>
 
+          <Link
+            href="/free-seo-audit"
+            className="
+    ml-4 shrink-0 whitespace-nowrap
+    rounded-full
+    bg-gradient-to-r from-blue-600 to-cyan-500
+    px-5 py-3
+    text-sm font-bold text-white
+    shadow-lg shadow-blue-500/20
+    transition duration-300
+    hover:-translate-y-0.5
+    hover:shadow-blue-500/40
+  "
+          >
+            Free SEO Audit
+          </Link>
           {/* CTA BUTTON */}
 
           {/* <Link
@@ -623,7 +642,18 @@ export default function Navbar() {
           >
             Get Free Consultation
           </Link>
-
+          <Link
+            href="/free-seo-audit"
+            onClick={() => setMobileOpen(false)}
+            className="
+    flex items-center justify-center
+    w-full h-14 rounded-2xl
+    bg-gradient-to-r from-blue-600 to-cyan-500
+    text-white font-bold
+  "
+          >
+            Free SEO Audit
+          </Link>
           {/* MOBILE WHATSAPP */}
 
           <a

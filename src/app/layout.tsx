@@ -12,6 +12,7 @@ import FloatingSocialButtons from "./Components/FloatingSocialButtons";
 import Script from "next/script";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import ContactPopup from "./Components/ContactPopup";
 
 /* =========================================
    FONTS
@@ -295,7 +296,7 @@ export default function RootLayout({
         <main>{children}</main>
 
         <FloatingSocialButtons />
-
+<ContactPopup />
         <Footer />
 
         <Analytics />

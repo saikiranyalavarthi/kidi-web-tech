@@ -8,32 +8,52 @@ import { motion } from "framer-motion";
 // ==========================================
 
 const clients = [
-  // Company image logos
+  // REAL ESTATE & BRANDS
+  { name: "Sobha Realty", logo: "/Clients/Frame 2147211460.png" },
+  { name: "Nakheel", logo: "/Clients/Frame 2147211462.png" },
+  { name: "Emaar", logo: "/Clients/Frame 2147211463.png" },
+  { name: "DAMAC", logo: "/Clients/Frame 2147211464.png" },
+  { name: "Yango Drive", logo: "/Clients/Frame 2147211465.png" },
+  { name: "Y-Axis", logo: "/Clients/Frame 2147211466.png" },
+  { name: "Klaviyo", logo: "/Clients/Frame 2147211467.png" },
+  { name: "Calendly", logo: "/Clients/Frame 2147211469.png" },
+  // { name: "HP", logo: "/Clients/Frame 2147211471.png" },
+  { name: "Dr. Brown's", logo: "/Clients/Frame 2147211472.png" },
+  { name: "Omron", logo: "/Clients/Frame 2147211473.png" },
+  { name: "cult.fit", logo: "/Clients/Frame 2147211474.png" },
+  { name: "Bosch", logo: "/Clients/Frame 2147211475.png" },
+  { name: "Dyson", logo: "/Clients/Frame 2147211477.png" },
+  { name: "Philips", logo: "/Clients/Frame 2147211478.png" },
+  { name: "Owlet", logo: "/Clients/Frame 2147211479.png" },
+  { name: "SUGAR Cosmetics", logo: "/Clients/Frame 2147211481.png" },
+  { name: "Chumbak", logo: "/Clients/Frame 2147211482.png" },
+  { name: "Bluestone", logo: "/Clients/Frame 2147211484.png" },
+  { name: "The Summer House", logo: "/Clients/Frame 2147211485.png" },
+  { name: "Sleepy Owl", logo: "/Clients/Frame 2147211489.png" },
+  { name: "The Sleep Company", logo: "/Clients/Frame 2147211490.png" },
+  { name: "Plum", logo: "/Clients/Frame 2147211491.png" },
+  { name: "Slurrp Farm", logo: "/Clients/Frame 2147211492.png" },
+  { name: "Yoga Bar", logo: "/Clients/Frame 2147211493.png" },
+  { name: "Aretto", logo: "/Clients/Frame 2147211494.png" },
 
+  // COMPANY LOGOS
   { name: "ARK Infra", logo: "/Clients/logo2.png" },
-  { name: "ASB Facility Management", logo: "/Clients/logo3.png" },
+  // { name: "ASB Facility Management", logo: "/Clients/logo3.png" },
   { name: "GuruDeep EduHub Plus", logo: "/Clients/logo4.png" },
-  { name: "Suvira Facilities", logo: "/Clients/logo5.jpg" },
+  // { name: "Suvira Facilities", logo: "/Clients/logo5.jpg" },
   { name: "Matsyaa Aquatech", logo: "/Clients/logo6.jpg" },
   { name: "Epoque Group", logo: "/Clients/logo7.webp" },
   { name: "Hip Hip Videos", logo: "/Clients/logo9.jpeg" },
-  { name: "Kalika Engineering", logo: "/Clients/logo10.jpeg" },
+  // { name: "Kalika Engineering", logo: "/Clients/logo10.jpeg" },
   { name: "Suvira Tech", logo: "/Clients/logo11.jpeg" },
   { name: "Company 15", logo: "/Clients/logo15.png" },
   { name: "Company 16", logo: "/Clients/logo16.webp" },
-
-  { name: "Company 18", logo: "/Clients/logo18.webp" },
+  // { name: "Company 18", logo: "/Clients/logo18.webp" },
   { name: "Company 19", logo: "/Clients/logo19.webp" },
   { name: "Company 20", logo: "/Clients/logo20.png" },
-
-  { name: "Company 22", logo: "/Clients/logo21.jpg" },
-  { name: "Company 22", logo: "/Clients/logo22.webp" },
-  { name: "Company 23", logo: "/Clients/logo23.jpg" },
-
-  // Text-based company logos
-  { name: "SAV7 IMPEX" },
-  { name: "ZENTRO AUTO PARTS" },
-  { name: "LISHAYZ" },
+  // { name: "Company 21", logo: "/Clients/logo25.jpg" },
+  // { name: "Company 22", logo: "/Clients/logo22.webp" },
+  // { name: "Company 23", logo: "/Clients/logo23.jpg" },
 ];
 
 // ==========================================
@@ -81,42 +101,42 @@ function TextBrandLogo({ name }) {
 }
 
 // ==========================================
-// COMMON LOGO ITEM
+// COMMON CLIENT LOGO ITEM
 // ==========================================
 
 function ClientLogo({ client }) {
   return (
     <div
       className="
-        flex h-[88px] w-[176px] shrink-0
+        flex h-[125px] w-[180px] shrink-0
         items-center justify-center
-        sm:h-[96px] sm:w-[190px]
-        md:h-[104px] md:w-[200px]
+        sm:h-[140px] sm:w-[210px]
+        md:h-[150px] md:w-[230px]
       "
     >
       <div
         className="
-          flex h-[72px] w-[164px]
+          flex h-[110px] w-[170px]
           items-center justify-center
-          overflow-hidden
-          sm:h-[78px] sm:w-[180px]
-          md:h-[84px] md:w-[190px]
+          sm:h-[125px] sm:w-[200px]
+          md:h-[135px] md:w-[220px]
         "
       >
         {client.logo ? (
           <Image
             src={client.logo}
             alt={`${client.name} logo`}
-            width={190}
-            height={84}
+            width={220}
+            height={135}
             loading="lazy"
-            sizes="(max-width: 640px) 164px, 190px"
+            sizes="(max-width: 640px) 170px, (max-width: 1024px) 200px, 220px"
             className="
               block h-full w-full
               object-contain
-              opacity-90
+              opacity-95
               transition-all duration-300
-              hover:scale-105 hover:opacity-100
+              hover:scale-110
+              hover:opacity-100
             "
           />
         ) : (
@@ -132,7 +152,7 @@ function ClientLogo({ client }) {
 // ==========================================
 
 const technologies = [
-  // Search & Marketing
+  // SEARCH & MARKETING
   { name: "Google", slug: "google" },
   { name: "Google Analytics", slug: "googleanalytics" },
   { name: "Google Ads", slug: "googleads" },
@@ -141,12 +161,12 @@ const technologies = [
   { name: "Mailchimp", slug: "mailchimp" },
   { name: "Semrush", slug: "semrush" },
 
-  // CMS & Ecommerce
+  // CMS & ECOMMERCE
   { name: "WordPress", slug: "wordpress" },
   { name: "Shopify", slug: "shopify" },
   { name: "WooCommerce", slug: "woocommerce" },
 
-  // Frontend Development
+  // FRONTEND DEVELOPMENT
   { name: "React", slug: "react" },
   { name: "Next.js", slug: "nextdotjs" },
   { name: "Vue.js", slug: "vuedotjs" },
@@ -159,7 +179,7 @@ const technologies = [
   { name: "Bootstrap", slug: "bootstrap" },
   { name: "Sass", slug: "sass" },
 
-  // Backend & Database
+  // BACKEND & DATABASE
   { name: "Node.js", slug: "nodedotjs" },
   { name: "Express", slug: "express" },
   { name: "MongoDB", slug: "mongodb" },
@@ -168,17 +188,17 @@ const technologies = [
   { name: "Firebase", slug: "firebase" },
   { name: "Supabase", slug: "supabase" },
 
-  // Mobile Development
+  // MOBILE DEVELOPMENT
   { name: "React Native", slug: "react" },
   { name: "Expo", slug: "expo" },
   { name: "Flutter", slug: "flutter" },
   { name: "Android", slug: "android" },
 
-  // UI/UX & Creative Design
+  // UI/UX & DESIGN
   { name: "Figma", slug: "figma" },
   { name: "Framer", slug: "framer" },
 
-  // Cloud & Deployment
+  // CLOUD & DEPLOYMENT
   { name: "Google Cloud", slug: "googlecloud" },
   { name: "Vercel", slug: "vercel" },
   { name: "Netlify", slug: "netlify" },
@@ -186,9 +206,77 @@ const technologies = [
   { name: "GitHub", slug: "github" },
   { name: "Git", slug: "git" },
 
-  // AI & Automation
+  // AI & AUTOMATION
   { name: "Google Gemini", slug: "googlegemini" },
 ];
+
+// ==========================================
+// TECHNOLOGY ITEM
+// ==========================================
+
+function TechnologyItem({ tech, index }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20, scale: 0.9 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.5,
+        delay: (index % 8) * 0.05,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileHover={{
+        scale: 1.12,
+        y: -5,
+        transition: { duration: 0.3 },
+      }}
+      className="
+        group flex min-w-[80px]
+        flex-col items-center gap-3
+        sm:min-w-[95px]
+      "
+    >
+      <div
+        className="
+          flex h-14 w-14
+          items-center justify-center
+          rounded-2xl bg-white
+          transition-all duration-300
+          group-hover:shadow-lg
+          group-hover:shadow-blue-100
+          md:h-16 md:w-16
+        "
+      >
+        <img
+          src={`https://cdn.simpleicons.org/${tech.slug}`}
+          alt={`${tech.name} logo`}
+          title={tech.name}
+          loading="lazy"
+          className="
+            h-8 w-8 object-contain
+            opacity-90
+            transition-all duration-300
+            group-hover:scale-110
+            group-hover:opacity-100
+            md:h-9 md:w-9
+          "
+        />
+      </div>
+
+      <span
+        className="
+          text-center text-xs font-semibold
+          text-gray-600
+          transition-colors duration-300
+          group-hover:text-blue-600
+          sm:text-sm
+        "
+      >
+        {tech.name}
+      </span>
+    </motion.div>
+  );
+}
 
 // ==========================================
 // MAIN COMPONENT
@@ -198,32 +286,32 @@ export default function TrustedBySection() {
   return (
     <section
       className="
-      relative isolate overflow-hidden
-      bg-white px-4 py-8
-      sm:px-6 md:py-10
-    "
+        relative isolate overflow-hidden
+        bg-white px-4 py-10
+        sm:px-6 md:py-14
+      "
     >
       {/* BACKGROUND EFFECTS */}
 
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div
           className="
-          absolute -left-32 top-0
-          h-[350px] w-[350px]
-          rounded-full bg-blue-100/40 blur-[120px]
-        "
+            absolute -left-32 top-0
+            h-[350px] w-[350px]
+            rounded-full bg-blue-100/40 blur-[120px]
+          "
         />
 
         <div
           className="
-          absolute -right-32 bottom-0
-          h-[350px] w-[350px]
-          rounded-full bg-cyan-100/40 blur-[120px]
-        "
+            absolute -right-32 bottom-0
+            h-[350px] w-[350px]
+            rounded-full bg-cyan-100/40 blur-[120px]
+          "
         />
       </div>
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto w-full max-w-[1600px]">
         {/* ======================================
             CLIENT SECTION
         ====================================== */}
@@ -236,24 +324,18 @@ export default function TrustedBySection() {
         >
           <h2
             className="
-            mx-auto mb-8 max-w-5xl
-            text-center text-base font-medium
-            text-neutral-500
-            md:mb-10 md:text-lg
-          "
+              mx-auto mb-8 max-w-5xl
+              text-center text-base font-medium
+              text-neutral-500
+              md:mb-10 md:text-lg
+            "
           >
             Trusted by businesses and brands working with us
           </h2>
 
           {/* THREE ROW INFINITE LOGO SLIDER */}
 
-          <div
-            className="
-            relative space-y-3
-            overflow-hidden py-4
-            sm:space-y-4 md:space-y-5
-          "
-          >
+          <div className="relative w-full space-y-3 overflow-hidden py-5 sm:space-y-4 sm:py-7 md:space-y-5">
             {Array.from({ length: 3 }, (_, rowIndex) => {
               const rowLogos = clients.filter(
                 (_, index) => index % 3 === rowIndex,
@@ -267,9 +349,9 @@ export default function TrustedBySection() {
                   <div
                     className={`
                       flex w-max shrink-0 items-center
-                      gap-5 px-3
-                      sm:gap-8 sm:px-4
-                      md:gap-10 md:px-6
+                      gap-3 px-2
+                      sm:gap-5 sm:px-3
+                      md:gap-6 md:px-4
                       ${
                         rowIndex === 1
                           ? "animate-logo-right"
@@ -310,12 +392,12 @@ export default function TrustedBySection() {
           <div className="mb-12 text-center">
             <span
               className="
-              inline-flex items-center gap-2
-              rounded-full border border-blue-100
-              bg-blue-50 px-4 py-2
-              text-xs font-bold uppercase
-              tracking-wider text-blue-600
-            "
+                inline-flex items-center gap-2
+                rounded-full border border-blue-100
+                bg-blue-50 px-4 py-2
+                text-xs font-bold uppercase
+                tracking-wider text-blue-600
+              "
             >
               <span className="h-2 w-2 rounded-full bg-blue-600" />
               Technology Ecosystem
@@ -323,20 +405,20 @@ export default function TrustedBySection() {
 
             <h3
               className="
-              mt-6 text-2xl font-extrabold
-              tracking-tight text-[#111827]
-              sm:text-3xl md:text-4xl
-            "
+                mt-6 text-2xl font-extrabold
+                tracking-tight text-[#111827]
+                sm:text-3xl md:text-4xl
+              "
             >
               Powered by Modern Technologies
             </h3>
 
             <p
               className="
-              mx-auto mt-4 max-w-2xl
-              text-sm leading-7 text-[#4B5563]
-              sm:text-base md:text-lg
-            "
+                mx-auto mt-4 max-w-2xl
+                text-sm leading-7 text-[#4B5563]
+                sm:text-base md:text-lg
+              "
             >
               We work with leading platforms, creative tools and modern
               technologies to build scalable, secure and high-performance
@@ -348,76 +430,13 @@ export default function TrustedBySection() {
 
           <div
             className="
-            flex flex-wrap items-center justify-center
-            gap-x-7 gap-y-9
-            sm:gap-x-10 md:gap-x-12 lg:gap-x-14
-          "
+              flex flex-wrap items-center justify-center
+              gap-x-7 gap-y-9
+              sm:gap-x-10 md:gap-x-12 lg:gap-x-14
+            "
           >
             {technologies.map((tech, index) => (
-              <motion.div
-                key={tech.name}
-                initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.05,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{
-                  scale: 1.12,
-                  y: -5,
-                  transition: { duration: 0.3 },
-                }}
-                className="
-                  group flex min-w-[80px]
-                  flex-col items-center gap-3
-                  sm:min-w-[95px]
-                "
-              >
-                {/* BRAND LOGO */}
-
-                <div
-                  className="
-                  flex h-14 w-14
-                  items-center justify-center
-                  rounded-2xl bg-white
-                  transition-all duration-300
-                  group-hover:shadow-lg
-                  group-hover:shadow-blue-100
-                  md:h-16 md:w-16
-                "
-                >
-                  <img
-                    src={`https://cdn.simpleicons.org/${tech.slug}`}
-                    alt={`${tech.name} logo`}
-                    title={tech.name}
-                    loading="lazy"
-                    className="
-                      h-8 w-8 object-contain
-                      opacity-90
-                      transition-all duration-300
-                      group-hover:scale-110
-                      group-hover:opacity-100
-                      md:h-9 md:w-9
-                    "
-                  />
-                </div>
-
-                {/* BRAND NAME */}
-
-                <span
-                  className="
-                  text-center text-xs font-semibold
-                  text-gray-600
-                  transition-colors duration-300
-                  group-hover:text-blue-600
-                  sm:text-sm
-                "
-                >
-                  {tech.name}
-                </span>
-              </motion.div>
+              <TechnologyItem key={tech.name} tech={tech} index={index} />
             ))}
           </div>
         </motion.div>
