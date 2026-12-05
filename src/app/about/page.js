@@ -1,105 +1,152 @@
-import Head from "next/head";
 import Link from "next/link";
-import Script from "next/script";
 
 const SITE_URL = "https://www.kidiwebtech.com";
 
+export const metadata = {
+  title: "About KidiWebTech | Website Development & SEO Agency Hyderabad",
+  description:
+    "Discover KidiWebTech, a Hyderabad-based digital agency offering website design and development, SEO, local SEO, Google Ads management and digital marketing solutions.",
+  alternates: {
+    canonical: `${SITE_URL}/about`,
+  },
+  openGraph: {
+    title: "About KidiWebTech | Digital Agency in Hyderabad",
+    description:
+      "Learn about KidiWebTech and our website development, SEO and digital marketing services for businesses.",
+    url: `${SITE_URL}/about`,
+    siteName: "KidiWebTech",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-about.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "About KidiWebTech digital agency",
+      },
+    ],
+  },
+};
+
 const services = [
   {
-    title: "SEO Services in Hyderabad",
-    href: "/seo-services-hyderabad",
-    desc: "Improve organic visibility with technical SEO, on-page optimization, content strategy and link building.",
-    icon: "📈",
-  },
-  {
-    title: "Local SEO Services",
-    href: "/local-seo-services-hyderabad",
-    desc: "Help nearby customers discover your business through local search and Google Maps optimization.",
-    icon: "📍",
-  },
-  {
-    title: "Website Development",
-    href: "/website-development-services",
-    desc: "Build responsive, user-friendly and search-engine-friendly business websites.",
+    number: "01",
     icon: "💻",
+    title: "Website Design & Development",
+    desc: "Professional, responsive websites designed to present your business clearly and give visitors a smooth experience.",
+    href: "/website-design-company-hyderabad",
   },
   {
-    title: "Google Ads Management",
-    href: "/google-ads-agency",
-    desc: "Plan, launch and optimize paid search campaigns around your business goals.",
+    number: "02",
+    icon: "📈",
+    title: "SEO Services",
+    desc: "Technical SEO, on-page optimisation, keyword research and content planning to improve organic search visibility.",
+    href: "/seo-services-hyderabad",
+  },
+  {
+    number: "03",
+    icon: "📍",
+    title: "Local SEO",
+    desc: "Help customers discover your business through relevant local searches and an accurately maintained Google Business Profile.",
+    href: "/local-seo-services-hyderabad",
+  },
+  {
+    number: "04",
     icon: "🎯",
+    title: "Google Ads Management",
+    desc: "Plan and manage paid search campaigns around your target audience, services and marketing objectives.",
+    href: "/google-ads-agency",
   },
   {
-    title: "Web Design in Hitech City",
-    href: "/web-design-company-hitech-city",
-    desc: "Create professional website experiences for businesses in Hitech City.",
-    icon: "🎨",
+    number: "05",
+    icon: "📱",
+    title: "Mobile App Development",
+    desc: "Build mobile application experiences around your business idea, user needs and required functionality.",
+    href: "/mobile-app-development-company-hyderabad",
   },
   {
-    title: "Web Design in Madhapur",
-    href: "/web-design-company-madhapur",
-    desc: "Design modern websites that communicate your brand and services clearly.",
+    number: "06",
+    icon: "⚛️",
+    title: "React JS Development",
+    desc: "Develop interactive web interfaces and custom frontend applications using modern React technologies.",
+    href: "/reactjs-development-company-hyderabad",
+  },
+];
+
+const values = [
+  {
+    icon: "🧭",
+    title: "Understand Before Building",
+    desc: "We start by understanding your business, audience, goals and requirements before recommending a solution.",
+  },
+  {
     icon: "✨",
+    title: "User-Focused Experiences",
+    desc: "We consider clarity, usability, responsive layouts and consistent design across different devices.",
   },
   {
-    title: "Web Design in Kukatpally",
-    href: "/web-design-company-kukatpally",
-    desc: "Develop responsive websites for businesses serving Kukatpally and nearby areas.",
-    icon: "🌐",
+    icon: "⚙️",
+    title: "Practical Technology",
+    desc: "We select technologies and tools according to the project scope, functionality and future maintenance needs.",
   },
   {
-    title: "Web Design in Secunderabad",
-    href: "/web-design-company-secunderabad",
-    desc: "Create professional digital experiences for businesses in Secunderabad.",
-    icon: "🚀",
+    icon: "📊",
+    title: "Purposeful Digital Marketing",
+    desc: "We connect SEO and advertising activities to relevant audiences, useful website content and business objectives.",
+  },
+];
+
+const process = [
+  {
+    step: "01",
+    title: "Understand",
+    desc: "We discuss your business, target customers, project goals and expectations.",
+  },
+  {
+    step: "02",
+    title: "Plan",
+    desc: "We outline the scope, website structure, design direction and suitable strategy.",
+  },
+  {
+    step: "03",
+    title: "Create",
+    desc: "We design, develop or implement the agreed digital solution and review the work with you.",
+  },
+  {
+    step: "04",
+    title: "Launch & Improve",
+    desc: "We prepare the project for launch and identify opportunities for ongoing improvement.",
   },
 ];
 
 const faqs = [
   {
+    q: "What is KidiWebTech?",
+    a: "KidiWebTech is a digital agency based in Hyderabad, Telangana, India. The company provides website design and development, SEO, local SEO, Google Ads management and digital marketing services.",
+  },
+  {
     q: "What services does KidiWebTech provide?",
-    a: "KidiWebTech provides website development, website design, SEO services, local SEO, Google Ads management and digital marketing solutions.",
+    a: "KidiWebTech provides website design and development, mobile app development, React JS development, SEO services, local SEO and Google Ads management.",
   },
   {
     q: "Where is KidiWebTech located?",
-    a: "KidiWebTech is based in Hyderabad, Telangana, India.",
-  },
-  {
-    q: "Does KidiWebTech provide SEO services in Hyderabad?",
-    a: "Yes. KidiWebTech provides SEO services including technical SEO, on-page SEO, off-page SEO and local SEO strategies for businesses.",
-  },
-  {
-    q: "Does KidiWebTech develop business websites?",
-    a: "Yes. KidiWebTech develops responsive business websites designed to communicate services, improve user experience and support business goals.",
-  },
-  {
-    q: "Do you manage Google Ads campaigns?",
-    a: "Yes. KidiWebTech offers Google Ads campaign setup, management and optimization services.",
+    a: "KidiWebTech is based in Hyderabad, Telangana, India. Contact the team to discuss your project and service requirements.",
   },
   {
     q: "Does KidiWebTech work with businesses outside Hyderabad?",
-    a: "KidiWebTech is based in Hyderabad and can work with businesses in other locations. Contact the team to discuss your project requirements.",
+    a: "Yes. Businesses in other locations can contact KidiWebTech to discuss website development and digital marketing requirements. The project scope and delivery approach can be discussed remotely.",
+  },
+  {
+    q: "Can I discuss a website and SEO project together?",
+    a: "Yes. You can discuss website design or development along with SEO requirements. Planning both together can help align the website structure, content and search optimisation goals.",
   },
   {
     q: "How can I contact KidiWebTech?",
-    a: "You can contact KidiWebTech through the website contact page or WhatsApp to discuss your website development and digital marketing requirements.",
+    a: "You can contact KidiWebTech through the website contact page or WhatsApp to discuss your project requirements.",
   },
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.a,
-    },
-  })),
-};
-
-const orgSchema = {
+const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
@@ -107,7 +154,7 @@ const orgSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/kidiwebtech-logo.png`,
   description:
-    "KidiWebTech is a Hyderabad-based digital agency providing website development, SEO, Google Ads management and digital marketing services.",
+    "KidiWebTech is a Hyderabad-based digital agency providing website design and development, SEO, local SEO, Google Ads management and digital marketing services.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Hyderabad",
@@ -121,11 +168,6 @@ const orgSchema = {
     areaServed: "IN",
     availableLanguage: ["English", "Telugu", "Hindi"],
   },
-  sameAs: [
-    "https://www.linkedin.com/company/kidiwebtech",
-    "https://twitter.com/kidiwebtech",
-    "https://www.facebook.com/kidiwebtech",
-  ],
 };
 
 const breadcrumbSchema = {
@@ -147,524 +189,471 @@ const breadcrumbSchema = {
   ],
 };
 
-export default function About() {
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.a,
+    },
+  })),
+};
+
+export default function AboutPage() {
   return (
-    <>
-      <Head>
-        <title>
-          About KidiWebTech | Website Development & SEO Agency Hyderabad
-        </title>
-
-        <meta
-          name="description"
-          content="Discover KidiWebTech, a Hyderabad-based digital agency offering website development, SEO services, local SEO, Google Ads management and digital marketing."
-        />
-
-        <meta
-          name="keywords"
-          content="About KidiWebTech, digital marketing agency Hyderabad, SEO company Hyderabad, website development company Hyderabad, web design Hyderabad"
-        />
-
-        <meta name="robots" content="index, follow, max-image-preview:large" />
-
-        <link rel="canonical" href={`${SITE_URL}/about`} />
-
-        <meta
-          property="og:title"
-          content="About KidiWebTech | Digital Agency in Hyderabad"
-        />
-
-        <meta
-          property="og:description"
-          content="Learn about KidiWebTech and our website development, SEO and digital marketing services for businesses."
-        />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/about`} />
-
-        <meta property="og:image" content={`${SITE_URL}/og-about.jpg`} />
-
-        <meta property="og:site_name" content="KidiWebTech" />
-        <meta property="og:locale" content="en_IN" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="About KidiWebTech | Digital Agency in Hyderabad"
-        />
-        <meta
-          name="twitter:description"
-          content="Website development, SEO and digital marketing solutions by KidiWebTech."
-        />
-        <meta name="twitter:image" content={`${SITE_URL}/og-about.jpg`} />
-
-        <meta name="author" content="KidiWebTech" />
-      </Head>
-
-      {/* STRUCTURED DATA */}
-      <Script
-        id="organization-schema"
+    <main className="overflow-hidden bg-white pt-20 text-slate-900">
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(orgSchema),
+          __html: JSON.stringify([
+            organizationSchema,
+            breadcrumbSchema,
+            faqSchema,
+          ]),
         }}
       />
 
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
-      />
+      {/* BREADCRUMB */}
+      <nav
+        aria-label="Breadcrumb"
+        className="mx-auto max-w-7xl px-6 pt-6 text-sm text-slate-500"
+      >
+        <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <Link href="/" className="transition hover:text-blue-600">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="font-medium text-slate-800" aria-current="page">
+            About Us
+          </li>
+        </ol>
+      </nav>
 
-      <Script
-        id="faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema),
-        }}
-      />
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-slate-50">
+        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl" />
+        <div className="absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-cyan-100/60 blur-3xl" />
 
-      <main className="min-h-screen bg-white text-slate-800">
-        {/* BREADCRUMB */}
-        <nav
-          aria-label="Breadcrumb"
-          className="px-6 pt-6 text-sm text-gray-500"
-        >
-          <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-2">
-            <li>
-              <Link href="/" className="transition hover:text-blue-600">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="font-medium text-slate-700" aria-current="page">
-              About Us
-            </li>
-          </ol>
-        </nav>
-
-        {/* HERO */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-cyan-50 py-20 md:py-28">
-          <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-blue-200/30 blur-3xl" />
-          <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-cyan-200/30 blur-3xl" />
-
-          <div className="relative mx-auto max-w-7xl px-6 text-center">
-            <span className="mb-6 inline-flex rounded-full border border-blue-100 bg-white px-5 py-2 text-sm font-semibold text-blue-700 shadow-sm">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+          <div>
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-blue-600" />
               Digital Solutions for Growing Businesses
             </span>
 
-            <h1 className="mb-7 text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl md:text-7xl">
-              About
-              <span className="block text-blue-600">KidiWebTech</span>
+            <h1 className="mb-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl lg:text-6xl">
+              We Help Businesses Build a{" "}
+              <span className="text-blue-600">Stronger Digital Presence</span>
             </h1>
 
-            <p className="mx-auto max-w-4xl text-base leading-8 text-slate-600 md:text-xl">
-              KidiWebTech is a digital agency based in Hyderabad, Telangana,
-              India. We help businesses build their online presence through
-              website development, search engine optimization, Google Ads and
-              digital marketing solutions.
+            <p className="mb-8 max-w-xl text-lg leading-8 text-slate-600">
+              KidiWebTech is a digital agency based in Hyderabad, India. We
+              bring website design and development, SEO and digital marketing
+              together to help businesses present their services and connect
+              with customers online.
             </p>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <div className="flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-700"
+                className="rounded-full bg-blue-600 px-8 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
               >
-                Get Free Consultation
+                Discuss Your Project
               </Link>
-
               <Link
                 href="/projects"
-                className="rounded-xl border border-blue-200 bg-white px-8 py-4 font-semibold text-blue-700 transition hover:border-blue-600 hover:bg-blue-50"
+                className="rounded-full border border-slate-300 bg-white px-8 py-4 font-semibold text-slate-800 transition hover:border-blue-600 hover:text-blue-600"
               >
-                View Our Projects
+                Explore Our Work →
               </Link>
+            </div>
+
+            <div className="mt-10 flex flex-wrap gap-6 text-sm text-slate-600">
+              <span>✓ Website Development</span>
+              <span>✓ Search Optimisation</span>
+              <span>✓ Digital Marketing</span>
             </div>
           </div>
-        </section>
 
-        {/* INTRODUCTION */}
-        <section className="px-6 py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                Who We Are
-              </span>
-
-              <h2 className="mt-4 text-3xl font-bold leading-tight text-slate-900 md:text-4xl">
-                Helping Businesses Build a Strong Digital Presence
-              </h2>
-
-              <p className="mt-6 leading-8 text-slate-600">
-                KidiWebTech works with businesses looking to improve their
-                digital presence, communicate their services and connect with
-                potential customers online.
-              </p>
-
-              <p className="mt-4 leading-8 text-slate-600">
-                Our services bring together website design, custom website
-                development, search engine optimization, local SEO, Google Ads
-                and digital marketing. We focus on practical digital solutions
-                based on each project&apos;s goals and requirements.
-              </p>
-
-              <Link
-                href="/contact"
-                className="mt-7 inline-flex items-center gap-2 font-bold text-blue-600 transition hover:text-blue-800"
-              >
-                Discuss Your Project <span>→</span>
-              </Link>
-            </div>
-
-            <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-cyan-50 p-8 md:p-12">
-              <div className="grid grid-cols-2 gap-5">
+          <div className="relative">
+            <div className="absolute -inset-5 rounded-[2rem] bg-blue-100/70 blur-2xl" />
+            <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-2xl shadow-blue-900/10">
+              <img
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+                alt="Professionals collaborating on a digital project"
+                className="h-[340px] w-full rounded-2xl object-cover md:h-[440px]"
+                fetchPriority="high"
+                decoding="async"
+              />
+              <div className="grid grid-cols-3 gap-2 p-3 text-center">
                 {[
-                  ["💻", "Website Development"],
-                  ["📈", "SEO Services"],
-                  ["🎯", "Google Ads"],
-                  ["🌐", "Digital Marketing"],
-                ].map(([icon, title]) => (
-                  <div
-                    key={title}
-                    className="rounded-2xl border border-white bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-                  >
-                    <span className="text-3xl">{icon}</span>
-                    <h3 className="mt-4 text-sm font-bold text-slate-800 md:text-base">
-                      {title}
-                    </h3>
+                  ["Design", "Clear experiences"],
+                  ["Develop", "Useful websites"],
+                  ["Grow", "Digital visibility"],
+                ].map(([title, desc]) => (
+                  <div key={title} className="rounded-xl bg-slate-50 p-3">
+                    <p className="font-bold text-blue-700">{title}</p>
+                    <p className="mt-1 text-xs text-slate-500">{desc}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* MISSION AND APPROACH */}
-        <section className="bg-slate-50 px-6 py-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-12 text-center">
-              <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                Our Purpose
-              </span>
-
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
-                Our Mission & Approach
-              </h2>
-
-              <p className="mx-auto mt-5 max-w-3xl leading-8 text-slate-600">
-                We focus on building useful digital experiences and helping
-                businesses make informed decisions about their online growth.
-              </p>
-            </div>
-
-            <div className="grid gap-8 md:grid-cols-2">
-              <article className="rounded-3xl border border-blue-100 bg-white p-8 shadow-sm transition hover:shadow-xl md:p-10">
-                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-3xl">
-                  🎯
-                </div>
-
-                <h3 className="text-2xl font-bold text-slate-900">
-                  Our Mission
-                </h3>
-
-                <p className="mt-5 leading-8 text-slate-600">
-                  Our mission is to help businesses establish a clear and
-                  effective digital presence through professional websites,
-                  search visibility and digital marketing solutions.
-                </p>
-              </article>
-
-              <article className="rounded-3xl border border-cyan-100 bg-white p-8 shadow-sm transition hover:shadow-xl md:p-10">
-                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-100 text-3xl">
-                  🚀
-                </div>
-
-                <h3 className="text-2xl font-bold text-slate-900">
-                  Our Approach
-                </h3>
-
-                <p className="mt-5 leading-8 text-slate-600">
-                  We begin by understanding business requirements, identifying
-                  project goals and selecting suitable technologies and
-                  marketing strategies. We focus on usability, responsiveness
-                  and measurable project objectives.
-                </p>
-              </article>
-            </div>
+      {/* WHO WE ARE */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <div className="order-2 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 p-3 shadow-lg md:order-1">
+            <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+              alt="Modern workspace for creative and technology projects"
+              className="h-[320px] w-full rounded-2xl object-cover md:h-[420px]"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
-        </section>
 
-        {/* WHY CHOOSE US */}
-        <section className="bg-gradient-to-r from-blue-700 to-cyan-600 px-6 py-20 text-white">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-12 text-center">
-              <span className="text-sm font-bold uppercase tracking-widest text-blue-100">
-                Why KidiWebTech
-              </span>
-
-              <h2 className="mt-3 text-3xl font-bold md:text-4xl">
-                Digital Solutions Focused on Your Business Goals
-              </h2>
-            </div>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  icon: "🔍",
-                  title: "SEO-Focused Strategy",
-                  desc: "Build search-friendly websites and improve organic visibility through structured SEO practices.",
-                },
-                {
-                  icon: "📱",
-                  title: "Responsive Websites",
-                  desc: "Create website experiences that work across mobile phones, tablets and desktop screens.",
-                },
-                {
-                  icon: "⚙️",
-                  title: "Development Solutions",
-                  desc: "Develop websites around your business requirements, content and project functionality.",
-                },
-                {
-                  icon: "📊",
-                  title: "Digital Marketing",
-                  desc: "Use SEO and paid advertising strategies to reach relevant audiences online.",
-                },
-              ].map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-2xl border border-white/20 bg-white/10 p-7 backdrop-blur-sm transition hover:-translate-y-2 hover:bg-white/15"
-                >
-                  <span className="text-4xl">{item.icon}</span>
-
-                  <h3 className="mt-5 text-xl font-bold">{item.title}</h3>
-
-                  <p className="mt-3 leading-7 text-blue-50">{item.desc}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SERVICES */}
-        <section className="bg-gradient-to-b from-white to-blue-50 px-6 py-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="mx-auto mb-14 max-w-3xl text-center">
-              <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                What We Do
-              </span>
-
-              <h2 className="mt-4 text-3xl font-bold text-slate-900 md:text-5xl">
-                Our Website Development, SEO & Digital Marketing Services
-              </h2>
-
-              <p className="mt-6 leading-8 text-slate-600">
-                Explore our services for website development, online visibility
-                and digital marketing. Each solution can be discussed according
-                to your business needs.
-              </p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {services.map((service) => (
-                <article
-                  key={service.title}
-                  className="group rounded-3xl border border-blue-100 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-blue-400 hover:shadow-xl"
-                >
-                  <span className="text-4xl">{service.icon}</span>
-
-                  <h3 className="mt-5 text-xl font-bold text-slate-900 transition group-hover:text-blue-600">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-slate-600">
-                    {service.desc}
-                  </p>
-
-                  <Link
-                    href={service.href}
-                    className="mt-6 inline-flex items-center gap-2 font-semibold text-blue-600 transition group-hover:gap-3"
-                  >
-                    Learn More <span>→</span>
-                  </Link>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-10 text-center">
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white transition hover:bg-blue-700"
-              >
-                Explore Our Services <span>→</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* WORKING PROCESS */}
-        <section className="px-6 py-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-14 text-center">
-              <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                How We Work
-              </span>
-
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
-                Our Project Approach
-              </h2>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-4">
-              {[
-                {
-                  number: "01",
-                  title: "Understand",
-                  desc: "We discuss your business, audience and project requirements.",
-                },
-                {
-                  number: "02",
-                  title: "Plan",
-                  desc: "We define the project scope, structure and suitable strategy.",
-                },
-                {
-                  number: "03",
-                  title: "Develop",
-                  desc: "We create and refine the website or digital marketing solution.",
-                },
-                {
-                  number: "04",
-                  title: "Launch",
-                  desc: "We prepare the project for launch and discuss ongoing improvements.",
-                },
-              ].map((step) => (
-                <article
-                  key={step.number}
-                  className="rounded-2xl border border-blue-100 bg-white p-7 shadow-sm"
-                >
-                  <span className="text-4xl font-extrabold text-blue-200">
-                    {step.number}
-                  </span>
-
-                  <h3 className="mt-5 text-xl font-bold text-slate-900">
-                    {step.title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-slate-600">{step.desc}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* AREAS WE SERVE */}
-        <section className="bg-slate-50 px-6 py-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-12 text-center">
-              <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                Our Location
-              </span>
-
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
-                Based in Hyderabad, Telangana
-              </h2>
-
-              <p className="mx-auto mt-5 max-w-3xl leading-8 text-slate-600">
-                KidiWebTech is based in Hyderabad and works with businesses
-                looking for website development, SEO and digital marketing
-                solutions.
-              </p>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                "Hitech City",
-                "Madhapur",
-                "Kukatpally",
-                "Banjara Hills",
-                "Secunderabad",
-                "Hyderabad",
-              ].map((area) => (
-                <div
-                  key={area}
-                  className="rounded-2xl border border-blue-100 bg-white p-6 text-center font-semibold text-slate-700 shadow-sm transition hover:border-blue-500 hover:text-blue-600"
-                >
-                  📍 {area}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="bg-white px-6 py-20">
-          <div className="mx-auto max-w-4xl">
-            <div className="mb-12 text-center">
-              <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                FAQ
-              </span>
-
-              <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">
-                Frequently Asked Questions
-              </h2>
-
-              <p className="mt-4 text-slate-600">
-                Find answers about KidiWebTech and our digital services.
-              </p>
-            </div>
-
-            <div className="space-y-5">
-              {faqs.map((faq) => (
-                <article
-                  key={faq.q}
-                  className="rounded-2xl border border-blue-100 bg-blue-50/50 p-6 transition hover:border-blue-300"
-                >
-                  <h3 className="text-lg font-bold text-slate-900">{faq.q}</h3>
-
-                  <p className="mt-3 leading-7 text-slate-600">{faq.a}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FINAL CTA */}
-        <section className="bg-gradient-to-r from-blue-700 to-cyan-600 px-6 py-20 text-center text-white">
-          <div className="mx-auto max-w-4xl">
-            <span className="text-sm font-bold uppercase tracking-widest text-blue-100">
-              Let&apos;s Work Together
-            </span>
-
-            <h2 className="mt-4 text-3xl font-bold md:text-5xl">
-              Ready to Grow Your Business Online?
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-2xl leading-8 text-blue-50">
-              Tell us about your business goals. Let&apos;s discuss a website
-              development or digital marketing solution for your project.
+          <div className="order-1 md:order-2">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              Who We Are
             </p>
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-slate-950 md:text-4xl">
+              Digital Thinking. Practical Solutions. Better Experiences.
+            </h2>
+            <p className="mb-5 leading-8 text-slate-600">
+              KidiWebTech works with businesses that want to establish, improve
+              or grow their online presence. We understand that a business
+              website should do more than look attractive. It should explain
+              what the business offers, make information easy to find and guide
+              visitors towards taking action.
+            </p>
+            <p className="mb-5 leading-8 text-slate-600">
+              Our services combine website design, custom development, search
+              engine optimisation and digital marketing. We discuss the
+              requirements of each project and plan a solution around its
+              audience, functionality and objectives.
+            </p>
+            <p className="leading-8 text-slate-600">
+              Based in Hyderabad, Telangana, we can discuss projects with
+              businesses locally and in other locations.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-7 inline-flex items-center gap-2 font-bold text-blue-600 transition hover:gap-3 hover:text-blue-800"
+            >
+              Let&apos;s Talk About Your Project <span>→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
-            <div className="mt-9 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/contact"
-                className="rounded-xl bg-white px-8 py-4 font-bold text-blue-700 transition hover:-translate-y-1 hover:bg-blue-50"
-              >
-                Contact KidiWebTech
-              </Link>
+      {/* MISSION AND VISION */}
+      <section className="bg-slate-50 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              Our Purpose
+            </p>
+            <h2 className="mb-5 text-3xl font-bold text-slate-950 md:text-4xl">
+              What Guides Our Work
+            </h2>
+            <p className="leading-8 text-slate-600">
+              We believe digital solutions should be useful, understandable and
+              aligned with the real needs of the business using them.
+            </p>
+          </div>
 
-              <a
-                href="https://wa.me/919390627367"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl border border-white/50 px-8 py-4 font-bold text-white transition hover:bg-white/10"
+          <div className="grid gap-8 md:grid-cols-2">
+            <article className="rounded-3xl border border-blue-100 bg-white p-8 shadow-sm md:p-10">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-3xl">
+                🎯
+              </div>
+              <h3 className="text-2xl font-bold text-slate-950">Our Mission</h3>
+              <p className="mt-5 leading-8 text-slate-600">
+                To help businesses build a clear and effective digital presence
+                through professional websites, thoughtful user experiences,
+                search visibility and digital marketing solutions.
+              </p>
+            </article>
+
+            <article className="rounded-3xl border border-cyan-100 bg-white p-8 shadow-sm md:p-10">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-100 text-3xl">
+                🚀
+              </div>
+              <h3 className="text-2xl font-bold text-slate-950">Our Vision</h3>
+              <p className="mt-5 leading-8 text-slate-600">
+                To make useful digital technology and online growth solutions
+                more accessible to businesses, helping them communicate
+                confidently and serve their customers better.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* OUR VALUES */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <div>
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              How We Think
+            </p>
+            <h2 className="mb-6 text-3xl font-bold text-slate-950 md:text-4xl">
+              An Approach Built Around Your Business
+            </h2>
+            <p className="leading-8 text-slate-600">
+              Every business has different customers, challenges and priorities.
+              We use a practical approach to understand those differences and
+              plan the right combination of design, development and marketing
+              activities.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            {values.map((value) => (
+              <article
+                key={value.title}
+                className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
               >
-                Chat on WhatsApp
-              </a>
+                <span className="text-3xl">{value.icon}</span>
+                <h3 className="mt-4 font-bold text-slate-900">{value.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {value.desc}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* VISUAL BREAK */}
+      <section className="relative overflow-hidden bg-slate-950">
+        <img
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=85"
+          alt="Digital work and technology displayed on a laptop"
+          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-blue-950/70" />
+        <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28">
+          <div className="max-w-3xl">
+            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-blue-300">
+              Our Perspective
+            </p>
+            <h2 className="text-3xl font-extrabold leading-tight text-white md:text-5xl">
+              Your Website Is More Than an Online Presence. It&apos;s Part of
+              Your Business Experience.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+              From the first impression to the enquiry form, every detail should
+              help visitors understand your business and take the next step.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="bg-slate-50 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              What We Do
+            </p>
+            <h2 className="mb-5 text-3xl font-bold text-slate-950 md:text-4xl">
+              Our Digital Services
+            </h2>
+            <p className="leading-8 text-slate-600">
+              Explore website, development and digital marketing services
+              offered by KidiWebTech. We can discuss the right scope for your
+              business and project.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <article
+                key={service.number}
+                className="group rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
+              >
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="text-4xl">{service.icon}</span>
+                  <span className="text-sm font-bold text-blue-200">
+                    {service.number}
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 transition group-hover:text-blue-600">
+                  {service.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {service.desc}
+                </p>
+                <Link
+                  href={service.href}
+                  className="mt-6 inline-flex items-center gap-2 font-semibold text-blue-600 transition group-hover:gap-3"
+                >
+                  Explore Service <span>→</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+            How We Work
+          </p>
+          <h2 className="mb-5 text-3xl font-bold text-slate-950 md:text-4xl">
+            From First Conversation to Launch
+          </h2>
+          <p className="leading-7 text-slate-600">
+            A straightforward process helps keep project goals, expectations and
+            next steps clear.
+          </p>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {process.map((item) => (
+            <article
+              key={item.step}
+              className="rounded-2xl border border-slate-200 bg-white p-7"
+            >
+              <span className="text-5xl font-extrabold text-blue-100">
+                {item.step}
+              </span>
+              <h3 className="mt-5 text-xl font-bold text-slate-900">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                {item.desc}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* HYDERABAD */}
+      <section className="bg-blue-50 py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2">
+          <div>
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              Our Location
+            </p>
+            <h2 className="mb-6 text-3xl font-bold text-slate-950 md:text-4xl">
+              Based in Hyderabad. Open to Working Across Locations.
+            </h2>
+            <p className="mb-5 leading-8 text-slate-600">
+              KidiWebTech is based in Hyderabad, Telangana, India. We work with
+              businesses looking for website development, search optimisation
+              and digital marketing solutions.
+            </p>
+            <p className="leading-8 text-slate-600">
+              Whether your business is in Hyderabad or another location, you can
+              get in touch to discuss your goals, project requirements and
+              preferred way of working.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-3 font-semibold text-white transition hover:bg-blue-700"
+            >
+              Contact Our Team →
+            </Link>
+          </div>
+
+          <div className="overflow-hidden rounded-3xl border border-blue-100 bg-white p-3 shadow-xl">
+            <img
+              src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=1200&q=85"
+              alt="Business professionals discussing a project"
+              className="h-[320px] w-full rounded-2xl object-cover md:h-[400px]"
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="p-5">
+              <p className="text-sm font-semibold text-blue-700">KidiWebTech</p>
+              <p className="mt-1 text-lg font-bold text-slate-900">
+                Hyderabad, Telangana, India
+              </p>
             </div>
           </div>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-4xl px-6 py-20 md:py-24">
+        <div className="mb-12 text-center">
+          <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+            FAQs
+          </p>
+          <h2 className="text-3xl font-bold text-slate-950 md:text-4xl">
+            Frequently Asked Questions
+          </h2>
+          <p className="mt-4 leading-7 text-slate-600">
+            Learn more about KidiWebTech, our services and how to get started.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq) => (
+            <details
+              key={faq.q}
+              className="group rounded-2xl border border-slate-200 bg-white p-6"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
+                {faq.q}
+                <span className="text-2xl font-normal text-blue-600 transition group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="bg-blue-600 py-20 text-white md:py-24">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-blue-100">
+            Let&apos;s Build Something Meaningful
+          </p>
+          <h2 className="mb-6 text-3xl font-extrabold md:text-5xl">
+            Have a Project in Mind?
+          </h2>
+          <p className="mx-auto mb-10 max-w-2xl leading-8 text-blue-100">
+            Tell us about your business and what you want to achieve online.
+            Let&apos;s discuss a website, SEO or digital marketing solution that
+            fits your requirements.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link
+              href="/contact"
+              className="rounded-full bg-white px-8 py-4 font-bold text-blue-700 transition hover:bg-blue-50"
+            >
+              Contact KidiWebTech
+            </Link>
+            <a
+              href="https://wa.me/919390627367"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border-2 border-white px-8 py-4 font-bold text-white transition hover:bg-blue-700"
+            >
+              Chat on WhatsApp →
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
