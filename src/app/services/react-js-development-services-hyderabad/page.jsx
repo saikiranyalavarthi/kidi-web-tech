@@ -1,30 +1,8 @@
-// app/reactjs-development-company-hyderabad/page.tsx
-
-
 
 export const metadata = {
   title: "React JS Development Company in Hyderabad | KidiWebTech",
   description:
-    "KidiWebTech is a top-rated React JS Development Company in Hyderabad. We build fast, scalable, and interactive React JS web applications for startups, SMBs & enterprises in Hitech City, Gachibowli, Banjara Hills & across Hyderabad.",
-  keywords: [
-    "React JS Development Company Hyderabad",
-    "React JS Development Services Hyderabad",
-    "React JS Web Development Hyderabad",
-    "React JS Developer Hyderabad",
-    "React JS App Development Hyderabad",
-    "ReactJS Development Hyderabad",
-    "React JS Frontend Development Hyderabad",
-    "React JS Full Stack Development Hyderabad",
-    "React JS Development Hitech City",
-    "React JS Development Gachibowli",
-    "React JS Development Banjara Hills",
-    "React JS Development Madhapur",
-    "React JS Development Kukatpally",
-    "React JS Development Secunderabad",
-    "Affordable React JS Development Hyderabad",
-    "Custom React JS Development Hyderabad",
-    "React JS Agency Hyderabad",
-  ],
+    "KidiWebTech provides custom React JS development services in Hyderabad. We build responsive web applications, dashboards, SPAs, and scalable React solutions for businesses.",
   alternates: {
     canonical:
       "https://www.kidiwebtech.com/reactjs-development-company-hyderabad",
@@ -32,7 +10,7 @@ export const metadata = {
   openGraph: {
     title: "React JS Development Company in Hyderabad | KidiWebTech",
     description:
-      "Professional React JS development services in Hyderabad for startups, SMBs, and enterprises. Fast, scalable, and interactive React JS web applications built for performance.",
+      "Custom React JS development services in Hyderabad for startups and businesses. Build fast, responsive, and scalable web applications with KidiWebTech.",
     url: "https://www.kidiwebtech.com/reactjs-development-company-hyderabad",
     siteName: "KidiWebTech",
     locale: "en_IN",
@@ -42,61 +20,82 @@ export const metadata = {
 
 const services = [
   {
-    title: "Custom React JS Development",
-    desc: "Fully custom React JS web applications built from scratch — component-based architecture, reusable UI, and clean code tailored to your exact business requirements.",
+    number: "01",
     icon: "⚛️",
+    title: "Custom React JS Development",
+    desc: "Build custom web applications with reusable components, modern architecture, and interactive user interfaces designed around your business requirements.",
   },
   {
-    title: "React JS SPA Development",
-    desc: "Blazing-fast Single Page Applications (SPAs) with React JS — seamless navigation, instant UI updates, and app-like user experiences without page reloads.",
+    number: "02",
     icon: "🚀",
+    title: "React JS Single Page Applications",
+    desc: "Develop fast Single Page Applications with smooth navigation, dynamic content, and responsive experiences across desktop, tablet, and mobile.",
   },
   {
-    title: "React JS Dashboard & Admin Panels",
-    desc: "Feature-rich dashboards and admin panels with real-time data, interactive charts, role-based access control, and responsive layouts built with React JS.",
+    number: "03",
     icon: "📊",
+    title: "React JS Dashboard Development",
+    desc: "Create interactive dashboards and admin panels with data visualization, tables, API integration, and role-based access features.",
   },
   {
-    title: "React JS UI Component Development",
-    desc: "Custom, reusable React JS component libraries and design systems — consistent UI across your entire product, built for speed and scalability.",
+    number: "04",
     icon: "🧩",
+    title: "React UI Development",
+    desc: "Develop reusable UI components and consistent design systems to improve usability, maintainability, and frontend development efficiency.",
   },
   {
-    title: "React JS Performance Optimization",
-    desc: "Code splitting, lazy loading, memoization, bundle size reduction, and React Profiler audits to make your existing React JS app significantly faster.",
+    number: "05",
     icon: "⚡",
+    title: "React Performance Optimization",
+    desc: "Improve application performance through code splitting, lazy loading, component optimization, and efficient data fetching.",
   },
   {
-    title: "React JS Migration & Upgrade",
-    desc: "Migrate your legacy jQuery, Angular, or Vue app to React JS — or upgrade from older React versions to the latest with hooks, concurrent features, and modern patterns.",
+    number: "06",
     icon: "🔄",
+    title: "React Migration & Upgrade",
+    desc: "Modernize existing frontend applications by migrating to React or upgrading older React projects with current development practices.",
   },
 ];
 
-const whyChoose = [
+const technologies = [
+  "React.js",
+  "Next.js",
+  "JavaScript",
+  "TypeScript",
+  "Tailwind CSS",
+  "Material UI",
+  "Redux Toolkit",
+  "React Query",
+  "Node.js",
+  "REST APIs",
+  "MongoDB",
+  "Git & GitHub",
+];
+
+const benefits = [
   {
-    title: "Component-Based Architecture",
-    desc: "We build every React JS project with reusable, testable components and a clean folder structure — making future updates, feature additions, and scaling significantly easier.",
+    title: "Reusable Component Architecture",
+    desc: "We organize applications into reusable components, helping maintain consistent interfaces and making future development easier.",
   },
   {
-    title: "State Management Expertise",
-    desc: "From React Context and useReducer to Redux Toolkit and Zustand — we choose and implement the right state management solution based on your app's complexity and scale.",
+    title: "Modern State Management",
+    desc: "We use React Context, Redux Toolkit, or other suitable state management solutions based on application requirements.",
   },
   {
     title: "API & Backend Integration",
-    desc: "Seamless REST API and GraphQL integration with Node.js, Django, Laravel, or any backend — including real-time features with WebSockets and React Query for data fetching.",
+    desc: "Connect React applications with REST APIs, GraphQL, and backend technologies such as Node.js, Python, PHP, and Java.",
   },
   {
-    title: "Hyderabad-Based React JS Experts",
-    desc: "We understand local Hyderabad market needs. Face-to-face meetings available in Hitech City, Gachibowli, Banjara Hills, and Madhapur.",
+    title: "Responsive User Experiences",
+    desc: "We create interfaces that adapt to different screen sizes and provide a consistent experience across devices.",
   },
   {
-    title: "Transparent Timelines & Milestones",
-    desc: "Most React JS projects go live in 2–6 weeks. We share staging builds, sprint updates, and keep you in the loop at every stage of development.",
+    title: "Performance-Focused Development",
+    desc: "We follow efficient coding practices to improve loading speed, rendering, and overall application performance.",
   },
   {
-    title: "TypeScript & Testing Best Practices",
-    desc: "We write React JS code in TypeScript with unit tests (Jest, React Testing Library) and end-to-end tests (Playwright/Cypress) — so your app is reliable and maintainable long-term.",
+    title: "Maintainable Code",
+    desc: "Our development approach focuses on clean code, organized project structures, and easier long-term maintenance.",
   },
 ];
 
@@ -104,22 +103,49 @@ const process = [
   {
     step: "01",
     title: "Requirement Analysis",
-    desc: "We understand your product goals, define the component architecture, choose the right tech stack, and plan the development roadmap before writing any code.",
+    desc: "We understand your business goals, application requirements, target users, and technical expectations.",
   },
   {
     step: "02",
     title: "UI/UX Design",
-    desc: "Wireframes and high-fidelity Figma mockups reviewed and approved by you before React JS development begins.",
+    desc: "We prepare wireframes and interface designs to establish the application's layout and user experience.",
   },
   {
     step: "03",
-    title: "React JS Development",
-    desc: "Clean, scalable React JS code — functional components, hooks, state management, API integration, and responsive Tailwind CSS or MUI styling.",
+    title: "React Development",
+    desc: "We develop responsive components, implement application logic, integrate APIs, and build the required features.",
   },
   {
     step: "04",
-    title: "Testing & Launch",
-    desc: "Cross-browser testing, performance audits, unit and integration testing, security checks, and CI/CD deployment to your preferred hosting platform.",
+    title: "Testing & Deployment",
+    desc: "We test application functionality, responsiveness, and performance before deploying the application.",
+  },
+];
+
+const faqs = [
+  {
+    q: "How much does React JS development cost in Hyderabad?",
+    a: "The cost depends on the application features, design requirements, integrations, and project complexity. A basic React interface may start from ₹15,000, while larger applications and dashboards can cost ₹2,00,000 or more. Contact us for a project-specific estimate.",
+  },
+  {
+    q: "How long does it take to develop a React JS application?",
+    a: "A basic React website or application may take around 2–4 weeks. Complex dashboards, business applications, and projects with multiple integrations may take 6–12 weeks or longer depending on the scope.",
+  },
+  {
+    q: "What is the difference between React JS and Next.js?",
+    a: "React is a JavaScript library used to build user interfaces. Next.js is a React framework that adds features such as file-based routing, server rendering, and static generation. The right choice depends on your application's functionality and SEO requirements.",
+  },
+  {
+    q: "Can you integrate React JS with an existing backend?",
+    a: "Yes. React applications can connect with existing backend systems through REST APIs or GraphQL. Integration can include Node.js, Python, PHP, Java, and other backend technologies.",
+  },
+  {
+    q: "Do you develop React JS dashboards and admin panels?",
+    a: "Yes. We can develop custom dashboards and admin panels with charts, tables, API integration, user management, and role-based access according to your business requirements.",
+  },
+  {
+    q: "Do you provide React JS development services across Hyderabad?",
+    a: "KidiWebTech serves businesses across Hyderabad, including Hitech City, Madhapur, Gachibowli, Kondapur, Kukatpally, Banjara Hills, and other areas.",
   },
 ];
 
@@ -127,304 +153,534 @@ const locations = [
   "Hitech City",
   "Madhapur",
   "Gachibowli",
+  "Kondapur",
   "Banjara Hills",
   "Jubilee Hills",
   "Kukatpally",
-  "Secunderabad",
-  "Ameerpet",
-  "KPHB",
   "Miyapur",
-  "Kondapur",
+  "KPHB",
+  "Ameerpet",
+  "Secunderabad",
   "Manikonda",
 ];
 
-const faqs = [
-  {
-    q: "How much does React JS development cost in Hyderabad?",
-    a: "React JS development cost in Hyderabad starts from ₹15,000 for a simple landing page or UI and goes up to ₹2,00,000+ for full-featured SPAs, dashboards, or enterprise React JS applications. We offer transparent pricing with no hidden charges.",
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "React JS Development Services in Hyderabad",
+  serviceType: "React JS Development",
+  provider: {
+    "@type": "Organization",
+    name: "KidiWebTech",
+    url: "https://www.kidiwebtech.com",
   },
-  {
-    q: "How long does it take to build a React JS application in Hyderabad?",
-    a: "A basic React JS website or SPA typically takes 2–4 weeks. Feature-rich dashboards, admin panels, or enterprise applications with complex state management and API integrations may take 6–12 weeks depending on scope.",
+  areaServed: {
+    "@type": "City",
+    name: "Hyderabad",
   },
-  {
-    q: "What is the difference between React JS and Next.js?",
-    a: "React JS is a UI library for building interactive interfaces — it runs entirely in the browser (client-side). Next.js is a full framework built on top of React that adds Server-Side Rendering (SSR), Static Site Generation (SSG), file-based routing, and API routes. For SEO-heavy websites, Next.js is preferred; for dashboards, admin panels, and internal tools, plain React JS is often the right choice.",
-  },
-  {
-    q: "Can you integrate React JS with our existing backend or API?",
-    a: "Absolutely. We integrate React JS frontends with any backend — Node.js, Python (Django/FastAPI), PHP (Laravel), or Java Spring Boot — using REST APIs or GraphQL, including real-time features with WebSockets.",
-  },
-  {
-    q: "Do you build React JS admin panels and dashboards?",
-    a: "Yes. We build custom React JS dashboards with interactive charts (Recharts, Chart.js), data tables, real-time updates, role-based access, and full API integration — for SaaS products, internal tools, and enterprise platforms.",
-  },
-  {
-    q: "Which areas in Hyderabad do you serve for React JS development?",
-    a: "We serve all areas of Hyderabad including Hitech City, Gachibowli, Madhapur, Banjara Hills, Kukatpally, Secunderabad, Jubilee Hills, Ameerpet, KPHB, Kondapur, and Miyapur.",
-  },
-];
+  url: "https://www.kidiwebtech.com/reactjs-development-company-hyderabad",
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
 
 export default function ReactJsDevelopmentPage() {
   return (
-    <main className="bg-white text-gray-900 pt-24">
+    <main className="overflow-hidden bg-white pt-20 text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([serviceSchema, faqSchema]),
+        }}
+      />
 
-      {/* ── HERO ── */}
-      <section className="bg-white border-b border-blue-100">
-        <div className="max-w-7xl mx-auto px-6 py-24">
-          <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-4">
-            #1 React JS Development Company in Hyderabad
-          </p>
-          <h1 className="text-5xl md:text-6xl font-extrabold text-blue-700 leading-tight mb-6 max-w-4xl">
-            React JS Development Company Hyderabad
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mb-10 leading-relaxed">
-            KidiWebTech builds fast, scalable, and interactive React JS web applications
-            for businesses across Hyderabad — from startups in Hitech City to enterprises
-            in Banjara Hills.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="/contact"
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold transition-colors"
-            >
-              Get Free Consultation
-            </a>
-            <a
-              href="https://wa.me/919390627367"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full font-semibold transition-colors"
-            >
-              💬 WhatsApp Us
-            </a>
-          </div>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-slate-50">
+        <div className="absolute -right-40 -top-40 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl" />
+        <div className="absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-sky-100/60 blur-3xl" />
 
-          {/* Trust Badges */}
-          <div className="flex flex-wrap gap-8 mt-14">
-            {[
-              { stat: "120+", label: "React JS Projects Delivered" },
-              { stat: "8+ Yrs", label: "Hyderabad Experience" },
-              { stat: "TypeScript", label: "First Development" },
-              { stat: "4.9★", label: "Client Rating" },
-            ].map(({ stat, label }) => (
-              <div key={label} className="text-center">
-                <div className="text-3xl font-extrabold text-blue-700">{stat}</div>
-                <div className="text-sm text-gray-500 mt-1">{label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 md:grid-cols-2 md:py-28">
+          <div>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-blue-600" />
+              React JS Development Services
+            </div>
 
-      {/* ── INTRO ── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="max-w-4xl">
-          <h2 className="text-4xl font-bold text-blue-700 mb-6">
-            Professional React JS Development Services in Hyderabad
-          </h2>
-          <p className="text-gray-600 leading-8 text-lg mb-6">
-            Looking for a reliable{" "}
-            <strong>React JS Development Company in Hyderabad</strong>? KidiWebTech
-            specialises in building high-performance React JS web applications — from
-            dynamic SPAs and interactive dashboards to enterprise-grade portals — that
-            help Hyderabad businesses deliver outstanding digital experiences.
-          </p>
-          <p className="text-gray-600 leading-8 text-lg">
-            Whether you are a startup in Madhapur, a SaaS company in Gachibowli, or a
-            large enterprise in Banjara Hills — our React JS developers build scalable,
-            maintainable, and component-driven applications tailored to your exact
-            business goals and budget.
-          </p>
-        </div>
-      </section>
+            <h1 className="mb-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl lg:text-6xl">
+              React JS Development Company in{" "}
+              <span className="text-blue-600">Hyderabad</span>
+            </h1>
 
-      {/* ── SERVICES ── */}
-      <section className="bg-blue-50 py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-bold text-blue-700 text-center mb-4">
-            Our React JS Development Services in Hyderabad
-          </h2>
-          <p className="text-gray-500 text-center mb-12 max-w-2xl mx-auto">
-            End-to-end React JS development solutions for every type of Hyderabad business.
-          </p>
-          <div className="grid md:grid-cols-3 gap-8">
-            {services.map(({ title, desc, icon }) => (
-              <div
-                key={title}
-                className="bg-white rounded-3xl p-8 border border-blue-100 hover:border-blue-300 hover:shadow-md transition-all"
+            <p className="mb-8 max-w-xl text-lg leading-8 text-slate-600">
+              Build modern, responsive, and scalable web applications with
+              KidiWebTech. We develop custom React JS solutions that help
+              businesses create better digital experiences.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="/contact"
+                className="rounded-full bg-blue-600 px-8 py-4 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
               >
-                <div className="text-4xl mb-4">{icon}</div>
-                <h3 className="text-xl font-bold text-blue-700 mb-3">{title}</h3>
-                <p className="text-gray-600 leading-7">{desc}</p>
+                Get Free Consultation
+              </a>
+
+              <a
+                href="https://wa.me/919390627367"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-slate-300 bg-white px-8 py-4 font-semibold text-slate-800 transition hover:border-blue-600 hover:text-blue-600"
+              >
+                WhatsApp Us →
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap gap-6 text-sm text-slate-600">
+              <span>✓ Responsive Development</span>
+              <span>✓ Custom Solutions</span>
+              <span>✓ API Integration</span>
+            </div>
+          </div>
+
+          {/* React Dashboard Visual */}
+          <div className="relative mx-auto w-full max-w-xl">
+            <div className="absolute -inset-5 rounded-[2rem] bg-blue-100/70 blur-2xl" />
+
+            <div className="relative rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-blue-900/10">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-1.5">
+                    <span className="h-3 w-3 rounded-full bg-red-400" />
+                    <span className="h-3 w-3 rounded-full bg-yellow-400" />
+                    <span className="h-3 w-3 rounded-full bg-green-400" />
+                  </div>
+                  <span className="ml-3 text-xs font-semibold text-slate-500">
+                    React Dashboard
+                  </span>
+                </div>
+                <span className="rounded-md bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                  Live UI
+                </span>
+              </div>
+
+              <div className="grid grid-cols-4 gap-3 py-5">
+                <div className="col-span-1 rounded-xl bg-slate-900 p-3 text-white">
+                  <div className="mb-7 text-lg font-bold">R.</div>
+                  <div className="space-y-4 text-xs text-slate-300">
+                    <div className="rounded-lg bg-blue-600 p-2 text-white">Overview</div>
+                    <div>Projects</div>
+                    <div>Analytics</div>
+                    <div>Settings</div>
+                  </div>
+                </div>
+
+                <div className="col-span-3 space-y-4">
+                  <div>
+                    <p className="text-xs text-slate-500">Welcome back</p>
+                    <h3 className="text-xl font-bold text-slate-900">
+                      Dashboard Overview
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-xl bg-blue-50 p-4">
+                      <p className="text-xs text-slate-500">Performance</p>
+                      <p className="mt-2 text-2xl font-bold text-blue-700">98%</p>
+                      <div className="mt-3 h-1.5 rounded-full bg-blue-100">
+                        <div className="h-1.5 w-[98%] rounded-full bg-blue-600" />
+                      </div>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 p-4">
+                      <p className="text-xs text-slate-500">Components</p>
+                      <p className="mt-2 text-2xl font-bold text-slate-900">120</p>
+                      <p className="mt-2 text-xs text-green-600">Reusable UI</p>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl border border-slate-100 p-4">
+                    <p className="mb-4 text-sm font-semibold text-slate-700">
+                      Application Activity
+                    </p>
+                    <div className="flex h-28 items-end gap-2">
+                      {[45, 70, 55, 90, 65, 80, 100, 72, 88, 60, 95, 78].map(
+                        (height, index) => (
+                          <div
+                            key={index}
+                            style={{ height: `${height}%` }}
+                            className="flex-1 rounded-t-md bg-blue-500"
+                          />
+                        )
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-3 text-center text-xs font-medium text-slate-500">
+                Modern • Responsive • Component-Based
+              </div>
+            </div>
+
+            <div className="absolute -bottom-6 -left-6 hidden rounded-2xl border border-blue-100 bg-white p-4 shadow-xl sm:block">
+              <div className="text-xs text-slate-500">Frontend Technology</div>
+              <div className="mt-1 font-bold text-blue-700">React.js + TypeScript</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INTRO */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <div>
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              About Our Services
+            </p>
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-slate-950 md:text-4xl">
+              Professional React JS Development Services in Hyderabad
+            </h2>
+            <p className="mb-5 leading-8 text-slate-600">
+              Looking for a React JS development company in Hyderabad? KidiWebTech
+              helps businesses build interactive web applications, dynamic
+              dashboards, business portals, and custom frontend solutions.
+            </p>
+            <p className="leading-8 text-slate-600">
+              Our development approach focuses on responsive design, reusable
+              components, efficient application architecture, and integration
+              with the backend systems your business already uses.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              ["01", "Custom Applications"],
+              ["02", "Responsive Interfaces"],
+              ["03", "API Integrations"],
+              ["04", "Scalable Architecture"],
+            ].map(([number, title]) => (
+              <div
+                key={number}
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:bg-blue-50"
+              >
+                <span className="mb-5 block text-3xl font-extrabold text-blue-200">
+                  {number}
+                </span>
+                <h3 className="font-bold text-slate-800">{title}</h3>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── WHY CHOOSE ── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-4xl font-bold text-blue-700 mb-4">
-          Why Hyderabad Businesses Choose KidiWebTech for React JS
-        </h2>
-        <p className="text-gray-500 mb-12 max-w-2xl">
-          We are not just a React JS agency — we are a Hyderabad-based team that writes
-          clean, maintainable code and builds interfaces your users genuinely enjoy using.
-        </p>
-        <div className="grid md:grid-cols-2 gap-10">
-          {whyChoose.map(({ title, desc }) => (
-            <div key={title} className="flex gap-5">
-              <div className="flex-shrink-0 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mt-1">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                </svg>
+      {/* SERVICES */}
+      <section className="bg-slate-50 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              What We Build
+            </p>
+            <h2 className="mb-4 text-3xl font-bold text-slate-950 md:text-4xl">
+              Our React JS Development Services
+            </h2>
+            <p className="leading-7 text-slate-600">
+              Flexible React development solutions designed for startups,
+              growing businesses, and established organizations.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <article
+                key={service.number}
+                className="group rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
+              >
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="text-4xl">{service.icon}</span>
+                  <span className="text-sm font-bold text-blue-200">
+                    {service.number}
+                  </span>
+                </div>
+                <h3 className="mb-3 text-xl font-bold text-slate-900 transition group-hover:text-blue-600">
+                  {service.title}
+                </h3>
+                <p className="text-sm leading-7 text-slate-600">
+                  {service.desc}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+            Why KidiWebTech
+          </p>
+          <h2 className="mb-4 text-3xl font-bold text-slate-950 md:text-4xl">
+            Why Choose KidiWebTech for React JS Development?
+          </h2>
+          <p className="leading-7 text-slate-600">
+            We focus on building practical, maintainable, and user-friendly
+            applications that support your business requirements.
+          </p>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {benefits.map((benefit, index) => (
+            <div key={benefit.title} className="flex gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">
+                {String(index + 1).padStart(2, "0")}
               </div>
               <div>
-                <h3 className="font-bold text-xl text-gray-900 mb-2">{title}</h3>
-                <p className="text-gray-600 leading-7">{desc}</p>
+                <h3 className="mb-2 text-lg font-bold text-slate-900">
+                  {benefit.title}
+                </h3>
+                <p className="text-sm leading-7 text-slate-600">
+                  {benefit.desc}
+                </p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── PROCESS ── */}
-      <section className="bg-blue-50 py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-bold text-blue-700 text-center mb-4">
-            Our React JS Development Process
-          </h2>
-          <p className="text-gray-500 text-center mb-14 max-w-xl mx-auto">
-            A transparent, milestone-driven process so you always know what's happening.
-          </p>
-          <div className="grid md:grid-cols-4 gap-6">
-            {process.map(({ step, title, desc }) => (
+      {/* TECHNOLOGY STACK */}
+      <section className="bg-slate-950 py-20 text-white md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-400">
+              Our Technology Stack
+            </p>
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+              Technologies We Use for React Development
+            </h2>
+            <p className="leading-7 text-slate-400">
+              We select technologies according to your project requirements,
+              application complexity, and long-term maintenance needs.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            {technologies.map((technology) => (
               <div
-                key={step}
-                className="bg-white rounded-3xl p-8 border border-blue-100 relative"
+                key={technology}
+                className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-4 text-sm font-semibold text-slate-200 transition hover:border-blue-500 hover:bg-blue-600 hover:text-white"
               >
-                <div className="text-5xl font-extrabold text-blue-100 mb-4 leading-none">
-                  {step}
+                {technology}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DEVELOPMENT PROCESS */}
+      <section className="bg-blue-50 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              How We Work
+            </p>
+            <h2 className="mb-4 text-3xl font-bold text-slate-950 md:text-4xl">
+              Our React JS Development Process
+            </h2>
+            <p className="leading-7 text-slate-600">
+              A clear development process from initial planning to final
+              deployment.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {process.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-blue-100 bg-white p-7"
+              >
+                <div className="mb-5 text-5xl font-extrabold text-blue-100">
+                  {item.step}
                 </div>
-                <h3 className="font-bold text-blue-700 text-lg mb-2">{title}</h3>
-                <p className="text-gray-600 text-sm leading-6">{desc}</p>
+                <h3 className="mb-3 text-lg font-bold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-7 text-slate-600">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── LOCAL HYDERABAD AREAS ── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-4xl font-bold text-blue-700 mb-4">
-          React JS Development Across All Hyderabad Areas
-        </h2>
-        <p className="text-gray-600 leading-8 mb-10 max-w-3xl">
-          KidiWebTech provides{" "}
-          <strong>React JS development services across Hyderabad</strong> including all
-          major business hubs and residential areas. Whether you run a clinic in Banjara
-          Hills or a SaaS startup in Hitech City, we are your local React JS development
-          partner.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          {locations.map((loc) => (
-            <span
-              key={loc}
-              className="bg-blue-50 border border-blue-200 text-blue-700 font-semibold px-5 py-2 rounded-full text-sm"
-            >
-              React JS Development {loc}
-            </span>
-          ))}
+      {/* HYDERABAD LOCAL SEO */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="grid gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              Local Development Services
+            </p>
+            <h2 className="mb-5 text-3xl font-bold text-slate-950 md:text-4xl">
+              React JS Development Services Across Hyderabad
+            </h2>
+            <p className="leading-8 text-slate-600">
+              KidiWebTech provides React JS development services for businesses
+              across Hyderabad. Whether you are building a startup product,
+              business dashboard, customer portal, or custom web application,
+              we can help plan and develop a solution around your requirements.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-blue-100 bg-blue-50 p-8">
+            <h3 className="mb-6 text-xl font-bold text-slate-900">
+              Areas We Serve
+            </h3>
+            <div className="flex flex-wrap gap-3">
+              {locations.map((location) => (
+                <span
+                  key={location}
+                  className="rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-medium text-blue-700"
+                >
+                  {location}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── FAQ ── */}
-      <section className="bg-blue-50 py-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="text-4xl font-bold text-blue-700 mb-4">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-gray-500 mb-12">
-            Common questions from Hyderabad business owners about React JS development.
-          </p>
-          <div className="space-y-8">
-            {faqs.map(({ q, a }) => (
-              <div
-                key={q}
-                className="bg-white rounded-2xl p-8 border border-blue-100"
+      {/* FAQ */}
+      <section className="bg-slate-50 py-20 md:py-24">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="mb-12 text-center">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-600">
+              FAQs
+            </p>
+            <h2 className="text-3xl font-bold text-slate-950 md:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-2xl border border-slate-200 bg-white p-6"
               >
-                <h3 className="font-bold text-lg text-blue-700 mb-3">{q}</h3>
-                <p className="text-gray-600 leading-7">{a}</p>
-              </div>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
+                  {faq.q}
+                  <span className="text-2xl font-normal text-blue-600 transition group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600">
+                  {faq.a}
+                </p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── BOTTOM SEO TEXT ── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-3xl font-bold text-blue-700 mb-6">
-          KidiWebTech — Hyderabad's Trusted React JS Development Partner
-        </h2>
-        <div className="prose prose-blue max-w-none text-gray-600 leading-8 space-y-4">
-          <p>
-            KidiWebTech is a leading{" "}
-            <strong>React JS development company in Hyderabad</strong> with a proven
-            track record of delivering high-performance web applications for businesses
-            of all sizes. From growing startups in Ameerpet to enterprise SaaS platforms
-            in Hitech City, we have helped Hyderabad businesses build powerful, scalable
-            React JS frontends that users love.
-          </p>
-          <p>
-            Our{" "}
-            <strong>React JS development services in Hyderabad</strong> cover everything
-            from simple SPAs and marketing sites to complex multi-tenant dashboards,
-            real-time applications, and enterprise portals. Every project is built with
-            clean architecture, reusable components, and long-term maintainability in mind.
-          </p>
-          <p>
-            We use React JS alongside modern technologies like{" "}
-            <strong>
-              TypeScript, Tailwind CSS, Redux Toolkit, React Query, Vite, and Node.js
-            </strong>{" "}
-            to build web applications that perform brilliantly and scale with your
-            business. If you are searching for a{" "}
-            <strong>React JS development company in Hyderabad</strong> that delivers real
-            results, contact KidiWebTech today.
-          </p>
+      {/* SEO CONTENT */}
+      <section className="mx-auto max-w-7xl px-6 py-20">
+        <div className="max-w-4xl">
+          <h2 className="mb-6 text-3xl font-bold text-slate-950">
+            Build Modern Web Applications with KidiWebTech
+          </h2>
+
+          <div className="space-y-5 leading-8 text-slate-600">
+            <p>
+              KidiWebTech provides React JS development services in Hyderabad
+              for businesses looking to build modern web applications. Our
+              solutions include custom frontend development, interactive
+              dashboards, single page applications, admin panels, and API-driven
+              business platforms.
+            </p>
+
+            <p>
+              We use modern frontend technologies such as React.js, JavaScript,
+              TypeScript, Next.js, Tailwind CSS, and Redux Toolkit based on the
+              requirements of each project. Our focus is on creating responsive
+              interfaces, reusable components, and maintainable application
+              architecture.
+            </p>
+
+            <p>
+              Whether you need a new React application or improvements to an
+              existing frontend, KidiWebTech can help you plan the development
+              process and choose an appropriate technical approach. Contact us
+              to discuss your React JS development project in Hyderabad.
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href="/website-design-company-hyderabad"
+              className="font-semibold text-blue-600 hover:text-blue-800"
+            >
+              Website Design Services →
+            </a>
+            <a
+              href="/mobile-app-development-company-hyderabad"
+              className="font-semibold text-blue-600 hover:text-blue-800"
+            >
+              Mobile App Development →
+            </a>
+            <a
+              href="/contact"
+              className="font-semibold text-blue-600 hover:text-blue-800"
+            >
+              Contact KidiWebTech →
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="bg-blue-600 text-white py-20">
-        <div className="max-w-4xl mx-auto text-center px-6">
-          <h2 className="text-4xl font-bold mb-4">
-            Ready to Build Your React JS Application in Hyderabad?
-          </h2>
-          <p className="mb-10 text-lg text-blue-100">
-            Talk with our Hyderabad React JS development team today. Free consultation,
-            no commitment.
+      {/* FINAL CTA */}
+      <section className="bg-blue-600 py-20 text-white md:py-24">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-blue-100">
+            Let's Build Something Great
           </p>
+
+          <h2 className="mb-6 text-3xl font-extrabold md:text-5xl">
+            Ready to Build Your React JS Application?
+          </h2>
+
+          <p className="mx-auto mb-10 max-w-2xl leading-8 text-blue-100">
+            Have an idea for a web application or need a custom React JS
+            development solution? Talk to KidiWebTech about your project.
+          </p>
+
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="/contact"
-              className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 rounded-full font-semibold transition-colors"
+              className="rounded-full bg-white px-8 py-4 font-bold text-blue-700 transition hover:bg-blue-50"
             >
-              Request Free Quote
+              Get a Free Quote
             </a>
+
             <a
               href="https://wa.me/919390627367"
               target="_blank"
               rel="noopener noreferrer"
-              className="border-2 border-white text-white hover:bg-blue-700 px-8 py-4 rounded-full font-semibold transition-colors"
+              className="rounded-full border-2 border-white px-8 py-4 font-bold text-white transition hover:bg-blue-700"
             >
-              💬 WhatsApp Now
+              WhatsApp Us →
             </a>
           </div>
         </div>
       </section>
-
     </main>
   );
 }

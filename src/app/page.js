@@ -22,6 +22,7 @@ import BrandHero from "./Components/BrandHero";
 import KidiFeaturesSection from "./Components/KidiFeaturesSection";
 import OrbitShowcase from "./Components/OrbitShowcase";
 
+
 /* =========================================================
    HOMEPAGE SEO METADATA
 ========================================================= */
@@ -134,7 +135,7 @@ export default function Home() {
 
       {/* TESTIMONIALS */}
       <TestimonialsSection />
-
+   
       <FAQSection />
 
       {/* CONTACT SECTION */}

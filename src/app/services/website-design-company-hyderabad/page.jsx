@@ -1,131 +1,187 @@
-// app/website-design-company-hyderabad/page.tsx
+import React from "react";
 
-
+const pageUrl = "https://www.kidiwebtech.com/website-design-company-hyderabad";
 
 export const metadata = {
   title: "Website Design Company in Hyderabad | KidiWebTech",
   description:
-    "KidiWebTech is a top-rated Website Design Company in Hyderabad. We create stunning, SEO-friendly, mobile-responsive website designs for businesses in Hitech City, Gachibowli, Banjara Hills & across Hyderabad.",
+    "Looking for a website design company in Hyderabad? KidiWebTech creates professional, responsive and SEO-friendly business, corporate and ecommerce websites.",
   keywords: [
     "Website Design Company Hyderabad",
     "Web Design Company Hyderabad",
     "Website Design Services Hyderabad",
-    "Custom Website Design Hyderabad",
     "Business Website Design Hyderabad",
+    "Corporate Website Design Hyderabad",
     "Ecommerce Website Design Hyderabad",
-    "Website Design Hitech City",
-    "Website Design Gachibowli",
-    "Website Design Banjara Hills",
-    "Website Design Madhapur",
-    "Website Design Kukatpally",
-    "Website Design Secunderabad",
-    "Professional Web Design Hyderabad",
-    "Affordable Website Design Hyderabad",
-    "Responsive Website Design Hyderabad",
+    "Custom Website Design Hyderabad",
     "UI UX Design Company Hyderabad",
+    "Responsive Website Design Hyderabad",
+    "Landing Page Design Hyderabad",
   ],
-  alternates: {
-    canonical:
-      "https://www.kidiwebtech.com/website-design-company-hyderabad",
-  },
+  alternates: { canonical: pageUrl },
   openGraph: {
     title: "Website Design Company in Hyderabad | KidiWebTech",
     description:
-      "Professional website design services in Hyderabad for startups, SMBs, and enterprises. Creative, SEO-optimized, and mobile-responsive web designs.",
-    url: "https://www.kidiwebtech.com/website-design-company-hyderabad",
+      "Professional website design services for businesses in Hyderabad. Modern, responsive and SEO-friendly website experiences.",
+    url: pageUrl,
     siteName: "KidiWebTech",
     locale: "en_IN",
     type: "website",
   },
 };
 
+const images = {
+  hero: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=85",
+  business:
+    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80",
+  corporate:
+    "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80",
+  ecommerce:
+    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&auto=format&fit=crop&q=80",
+  uiux: "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=900&auto=format&fit=crop&q=80",
+  landing:
+    "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=900&auto=format&fit=crop&q=80",
+  redesign:
+    "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=900&auto=format&fit=crop&q=80",
+  team: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000&auto=format&fit=crop&q=85",
+  workspace:
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000&auto=format&fit=crop&q=85",
+  realestate:
+    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&auto=format&fit=crop&q=80",
+  healthcare:
+    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&auto=format&fit=crop&q=80",
+  education:
+    "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&auto=format&fit=crop&q=80",
+};
+
 const services = [
   {
     title: "Business Website Design",
-    desc: "Creative, conversion-focused website designs for local Hyderabad businesses that build trust and generate real leads.",
-    icon: "🏢",
+    description:
+      "Professional business websites that communicate your services, build credibility and help generate enquiries.",
+    image: images.business,
+    tags: "Business Websites · Lead Generation",
   },
   {
     title: "Corporate Website Design",
-    desc: "Elegant, professional corporate website designs with strong brand identity, clean layouts, and enterprise-grade UI.",
-    icon: "🏦",
+    description:
+      "Modern corporate website experiences with structured layouts, brand-focused visuals and clear navigation.",
+    image: images.corporate,
+    tags: "Corporate · Professional",
   },
   {
     title: "Ecommerce Website Design",
-    desc: "High-converting ecommerce store designs with intuitive product pages, smooth checkout flows, and mobile-first layouts.",
-    icon: "🛒",
+    description:
+      "Online store experiences with product displays, shopping journeys and intuitive checkout interfaces.",
+    image: images.ecommerce,
+    tags: "Ecommerce · Online Stores",
   },
   {
     title: "UI/UX Design Services",
-    desc: "User-first UI/UX design with wireframes, prototypes, and design systems that make your website easy and enjoyable to use.",
-    icon: "🎨",
+    description:
+      "User-focused website interfaces, wireframes, prototypes and design systems for better digital experiences.",
+    image: images.uiux,
+    tags: "UI Design · UX · Figma",
   },
   {
     title: "Landing Page Design",
-    desc: "High-impact landing page designs built to maximize conversions from your Google Ads and Meta campaigns.",
-    icon: "🎯",
+    description:
+      "Focused landing pages for campaigns, services and products with clear messaging and conversion paths.",
+    image: images.landing,
+    tags: "Landing Pages · Campaigns",
   },
   {
     title: "Website Redesign Services",
-    desc: "Transform your outdated website with a modern, fresh design that improves user experience and boosts SEO rankings.",
-    icon: "🔄",
+    description:
+      "Improve your existing website with updated layouts, better navigation and responsive visual design.",
+    image: images.redesign,
+    tags: "Redesign · User Experience",
   },
 ];
 
-const whyChoose = [
+const industries = [
   {
-    title: "Creative & Unique Designs",
-    desc: "We never use generic templates. Every website design is crafted from scratch to reflect your brand identity, target audience, and business goals.",
+    title: "Real Estate Websites",
+    description:
+      "Property websites with project galleries, property details, enquiry forms and lead-generation features.",
+    image: images.realestate,
   },
   {
-    title: "SEO-Friendly Design Structure",
-    desc: "Our designs follow Google's best practices — semantic HTML, Core Web Vitals, structured layout, and mobile-first design so your site ranks and converts.",
+    title: "Healthcare Websites",
+    description:
+      "Professional healthcare websites with service information, appointment enquiries and clear navigation.",
+    image: images.healthcare,
   },
   {
-    title: "100% Mobile-Responsive Design",
-    desc: "Pixel-perfect on every screen — Android phones, iPhones, tablets, and desktops — tested across all major browsers and devices.",
+    title: "Education Websites",
+    description:
+      "Educational websites for institutes, academies and training organisations.",
+    image: images.education,
   },
   {
-    title: "Hyderabad-Based Design Experts",
-    desc: "We understand local Hyderabad market needs and aesthetics. Face-to-face design consultations available in Hitech City, Gachibowli, Banjara Hills, and Madhapur.",
-  },
-  {
-    title: "Fast Turnaround",
-    desc: "Most website designs are delivered within 5–7 business days. We share design previews at every stage so you are always in control.",
-  },
-  {
-    title: "Revisions Until You Are Happy",
-    desc: "We offer multiple design revision rounds to ensure the final website design perfectly matches your vision and business requirements.",
+    title: "Business & Corporate Websites",
+    description:
+      "Brand-focused websites for businesses, service providers and growing companies.",
+    image: images.corporate,
   },
 ];
 
 const process = [
   {
     step: "01",
-    title: "Discovery & Brief",
-    desc: "We understand your brand, target audience, competitors, and design preferences before opening any design tool.",
+    title: "Discovery & Planning",
+    description:
+      "We understand your business, audience, competitors, website goals and design preferences.",
   },
   {
     step: "02",
     title: "Wireframing",
-    desc: "Low-fidelity wireframes are created first to map out page structure, user flow, and content hierarchy.",
+    description:
+      "We plan the page structure, navigation, content hierarchy and user journey.",
   },
   {
     step: "03",
     title: "Visual Design",
-    desc: "Full visual mockups with your brand colors, typography, icons, and imagery — reviewed and approved by you.",
+    description:
+      "We develop the visual direction with typography, colours, layouts and imagery.",
   },
   {
     step: "04",
-    title: "Handoff & Development",
-    desc: "Approved designs are handed off for pixel-perfect development or delivered as Figma files ready for your team.",
+    title: "Development & Launch",
+    description:
+      "We implement the approved design, test responsiveness and prepare your website for launch.",
   },
+];
+
+const benefits = [
+  "Custom website layouts based on your brand",
+  "Mobile-responsive website experiences",
+  "SEO-friendly page structure",
+  "User-focused navigation and design",
+  "Modern frontend and CMS technologies",
+  "Website redesign and ongoing improvements",
+];
+
+const technologies = [
+  "Next.js",
+  "React.js",
+  "WordPress",
+  "Tailwind CSS",
+  "TypeScript",
+  "JavaScript",
+  "Figma",
+  "Elementor",
+  "HTML5",
+  "CSS3",
+  "Responsive Design",
+  "SEO",
 ];
 
 const locations = [
   "Hitech City",
   "Madhapur",
   "Gachibowli",
+  "Kondapur",
   "Banjara Hills",
   "Jubilee Hills",
   "Kukatpally",
@@ -133,291 +189,552 @@ const locations = [
   "Ameerpet",
   "KPHB",
   "Miyapur",
-  "Kondapur",
   "Manikonda",
 ];
 
 const faqs = [
   {
     q: "How much does website design cost in Hyderabad?",
-    a: "Website design cost in Hyderabad starts from ₹5,000 for simple landing page designs and goes up to ₹50,000+ for custom ecommerce or corporate website designs. We offer transparent pricing with no hidden charges.",
+    a: "Website design costs depend on the number of pages, functionality, design requirements and integrations. Simple landing pages may start from ₹5,000, while advanced ecommerce and corporate projects require a larger budget. Contact us for a project-specific estimate.",
   },
   {
-    q: "How long does website design take in Hyderabad?",
-    a: "Most business website designs are completed in 5–10 business days. Complex ecommerce or corporate designs may take 2–4 weeks depending on the number of pages and revision rounds.",
+    q: "How long does website design take?",
+    a: "A typical business website may take around 5–10 business days. Larger corporate and ecommerce websites may take 2–4 weeks or more depending on scope and feedback.",
   },
   {
-    q: "Will my website design be SEO friendly?",
-    a: "Yes. Our designs follow Google's Core Web Vitals, semantic HTML structure, mobile-first principles, and fast-loading layouts so your website is built to rank from day one.",
+    q: "Will my website be mobile responsive?",
+    a: "Yes. We design responsive layouts for mobile phones, tablets, laptops and desktop screens.",
   },
   {
-    q: "Do you provide Figma or design files after the project?",
-    a: "Yes. We deliver all source design files in Figma format so you have full ownership of your website design assets.",
+    q: "Will my website be SEO friendly?",
+    a: "We consider semantic HTML, page structure, metadata, responsive layouts and technical SEO requirements during website development. Search rankings also depend on content quality, competition and ongoing SEO work.",
+  },
+  {
+    q: "Do you provide Figma design files?",
+    a: "Figma design files and source assets can be included based on the agreed project scope and deliverables.",
   },
   {
     q: "Can you redesign my existing website?",
-    a: "Absolutely. We audit your current site, identify UX and design issues, and deliver a modern redesign while preserving your brand identity and improving your Google rankings.",
+    a: "Yes. We can review your existing website and improve its visual design, navigation, responsiveness and user experience. Existing URLs and important SEO elements should be preserved wherever possible.",
   },
   {
-    q: "Which areas in Hyderabad do you serve for website design?",
-    a: "We serve all areas of Hyderabad including Hitech City, Gachibowli, Madhapur, Banjara Hills, Kukatpally, Secunderabad, Jubilee Hills, Ameerpet, KPHB, Kondapur, and Miyapur.",
+    q: "Do you design ecommerce websites?",
+    a: "Yes. We design ecommerce websites with product catalogues, category pages, shopping experiences and checkout interfaces.",
+  },
+  {
+    q: "Which areas in Hyderabad do you serve?",
+    a: "We work with businesses across Hyderabad, including Hitech City, Madhapur, Gachibowli, Kondapur, Kukatpally, Banjara Hills, Jubilee Hills and Secunderabad.",
   },
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.a,
+    },
+  })),
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Website Design Services in Hyderabad",
+  serviceType: "Website Design",
+  url: pageUrl,
+  provider: {
+    "@type": "Organization",
+    name: "KidiWebTech",
+    url: "https://www.kidiwebtech.com/",
+  },
+  areaServed: {
+    "@type": "City",
+    name: "Hyderabad",
+  },
+};
+
+function Heading({ eyebrow, title, description, center = false }) {
+  return (
+    <div className={`mb-12 max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
+      <span className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">
+        {eyebrow}
+      </span>
+      <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-5 text-base leading-8 text-slate-600">{description}</p>
+      )}
+    </div>
+  );
+}
+
 export default function WebsiteDesignPage() {
   return (
-    <main className="bg-white text-gray-900 pt-24">
+    <main className="overflow-hidden bg-white pt-20 text-slate-900">
+      {/* STRUCTURED DATA */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([faqSchema, serviceSchema]),
+        }}
+      />
 
-      {/* ── HERO ── */}
-      <section className="bg-white border-b border-blue-100">
-        <div className="max-w-7xl mx-auto px-6 py-24">
-          <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-4">
-            #1 Website Design Company in Hyderabad
-          </p>
-          <h1 className="text-5xl md:text-6xl font-extrabold text-blue-700 leading-tight mb-6 max-w-4xl">
-            Website Design Company Hyderabad
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mb-10 leading-relaxed">
-            KidiWebTech creates stunning, SEO-optimized, and mobile-responsive website
-            designs for businesses across Hyderabad — from startups in Hitech City
-            to enterprises in Banjara Hills.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="/contact"
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold transition-colors"
-            >
-              Get Free Consultation
-            </a>
-            <a
-              href="https://wa.me/919390627367"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full font-semibold transition-colors"
-            >
-              💬 WhatsApp Us
-            </a>
-          </div>
+      {/* HERO */}
+      <section className="relative border-b border-blue-100 bg-white">
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[550px] w-[550px] rounded-full bg-blue-100/60 blur-[120px]" />
 
-          {/* Trust Badges */}
-          <div className="flex flex-wrap gap-8 mt-14">
-            {[
-              { stat: "200+", label: "Websites Designed" },
-              { stat: "8+ Yrs", label: "Hyderabad Experience" },
-              { stat: "100%", label: "Mobile Responsive" },
-              { stat: "4.9★", label: "Client Rating" },
-            ].map(({ stat, label }) => (
-              <div key={label} className="text-center">
-                <div className="text-3xl font-extrabold text-blue-700">{stat}</div>
-                <div className="text-sm text-gray-500 mt-1">{label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-24">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+              <span className="h-2 w-2 rounded-full bg-blue-600" />
+              Website Design Services in Hyderabad
+            </div>
 
-      {/* ── INTRO ── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="max-w-4xl">
-          <h2 className="text-4xl font-bold text-blue-700 mb-6">
-            Professional Website Design Services in Hyderabad
-          </h2>
-          <p className="text-gray-600 leading-8 text-lg mb-6">
-            Looking for a reliable <strong>Website Design Company in Hyderabad</strong>?
-            KidiWebTech specializes in creating visually stunning, high-performance website
-            designs that help local Hyderabad businesses make a powerful first impression,
-            generate more leads, and rank higher on Google.
-          </p>
-          <p className="text-gray-600 leading-8 text-lg">
-            Whether you are a startup in Madhapur, a retail business in Kukatpally, or
-            an enterprise in Gachibowli — our design team creates SEO-friendly,
-            mobile-responsive, and conversion-focused website designs tailored to your
-            exact business goals and budget.
-          </p>
-        </div>
-      </section>
+            <h1 className="mt-7 text-4xl font-extrabold leading-[1.13] tracking-tight text-slate-950 sm:text-5xl lg:text-[58px]">
+              Website Design Company in{" "}
+              <span className="text-blue-600">Hyderabad</span>
+            </h1>
 
-      {/* ── SERVICES ── */}
-      <section className="bg-blue-50 py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-bold text-blue-700 text-center mb-4">
-            Our Website Design Services in Hyderabad
-          </h2>
-          <p className="text-gray-500 text-center mb-12 max-w-2xl mx-auto">
-            End-to-end website design solutions for every type of Hyderabad business.
-          </p>
-          <div className="grid md:grid-cols-3 gap-8">
-            {services.map(({ title, desc, icon }) => (
-              <div
-                key={title}
-                className="bg-white rounded-3xl p-8 border border-blue-100 hover:border-blue-300 hover:shadow-md transition-all"
+            <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+              Create a professional online presence with KidiWebTech. We design
+              modern, responsive and SEO-friendly websites for businesses,
+              startups and growing brands.
+            </p>
+
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+              <a
+                href="/contact"
+                className="inline-flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-4 font-bold text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
               >
-                <div className="text-4xl mb-4">{icon}</div>
-                <h3 className="text-xl font-bold text-blue-700 mb-3">{title}</h3>
-                <p className="text-gray-600 leading-7">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+                Get Free Consultation <span>→</span>
+              </a>
 
-      {/* ── WHY CHOOSE ── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-4xl font-bold text-blue-700 mb-4">
-          Why Hyderabad Businesses Choose KidiWebTech for Website Design
-        </h2>
-        <p className="text-gray-500 mb-12 max-w-2xl">
-          We are not just a design agency — we are a Hyderabad-based team that
-          understands local market aesthetics and helps your brand stand out online.
-        </p>
-        <div className="grid md:grid-cols-2 gap-10">
-          {whyChoose.map(({ title, desc }) => (
-            <div key={title} className="flex gap-5">
-              <div className="flex-shrink-0 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mt-1">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                </svg>
+              <a
+                href="https://wa.me/919390627367"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-xl border border-blue-200 bg-white px-7 py-4 font-bold text-blue-700 transition hover:bg-blue-50"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-slate-600">
+              <span>✓ Custom Design</span>
+              <span>✓ Mobile Responsive</span>
+              <span>✓ SEO-Friendly Structure</span>
+            </div>
+          </div>
+
+          {/* WEBSITE BROWSER MOCKUP */}
+          <div className="relative mx-auto w-full max-w-xl">
+            <div className="absolute inset-10 rounded-full bg-blue-200/60 blur-[80px]" />
+
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-blue-900/10">
+              <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-5 py-4">
+                <span className="h-3 w-3 rounded-full bg-red-400" />
+                <span className="h-3 w-3 rounded-full bg-yellow-400" />
+                <span className="h-3 w-3 rounded-full bg-green-400" />
+                <div className="ml-4 flex-1 rounded-lg bg-white px-4 py-2 text-center text-xs text-slate-400">
+                  www.yourbusiness.com
+                </div>
               </div>
-              <div>
-                <h3 className="font-bold text-xl text-gray-900 mb-2">{title}</h3>
-                <p className="text-gray-600 leading-7">{desc}</p>
+
+              <img
+                src={images.hero}
+                alt="Professional website design and business website interface"
+                className="h-[290px] w-full object-cover sm:h-[370px]"
+                fetchPriority="high"
+              />
+
+              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/60 bg-white/95 p-5 shadow-xl backdrop-blur-md sm:bottom-9 sm:left-9 sm:right-9">
+                <span className="text-xs font-bold uppercase tracking-widest text-blue-600">
+                  KidiWebTech
+                </span>
+                <h2 className="mt-2 text-xl font-extrabold text-slate-950">
+                  Design That Builds Your Brand.
+                </h2>
+                <p className="mt-2 text-sm text-slate-500">
+                  Strategy. Creativity. Development.
+                </p>
               </div>
             </div>
+
+            <div className="absolute -left-3 top-10 rounded-xl border border-blue-100 bg-white p-4 shadow-xl sm:-left-7">
+              <span className="text-2xl">🎨</span>
+              <p className="mt-1 text-xs font-bold text-slate-800">
+                UI / UX Design
+              </p>
+            </div>
+
+            <div className="absolute -right-2 bottom-20 rounded-xl border border-blue-100 bg-white p-4 shadow-xl sm:-right-6">
+              <span className="text-2xl">📱</span>
+              <p className="mt-1 text-xs font-bold text-slate-800">
+                Responsive Design
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INTRODUCTION */}
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-3xl">
+            <img
+              src={images.workspace}
+              alt="Website designers and developers working on a modern website"
+              loading="lazy"
+              className="h-[320px] w-full object-cover sm:h-[420px]"
+            />
+          </div>
+
+          <div>
+            <Heading
+              eyebrow="About Our Services"
+              title="Professional Website Design Services in Hyderabad"
+            />
+
+            <p className="-mt-5 leading-8 text-slate-600">
+              Looking for a reliable website design company in Hyderabad?
+              KidiWebTech creates professional website experiences that help
+              businesses communicate their services, establish credibility and
+              connect with potential customers.
+            </p>
+
+            <p className="mt-5 leading-8 text-slate-600">
+              From business websites and corporate portals to ecommerce stores
+              and landing pages, we design digital experiences based on your
+              brand identity, audience and business objectives.
+            </p>
+
+            <a
+              href="/contact"
+              className="mt-8 inline-flex items-center gap-2 font-bold text-blue-700 transition hover:gap-4"
+            >
+              Discuss Your Website Project →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="bg-slate-50 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Heading
+            eyebrow="What We Design"
+            title="Our Website Design Services in Hyderabad"
+            description="Explore our website design solutions for businesses, corporate brands, ecommerce stores and digital products."
+            center
+          />
+
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, index) => (
+              <article
+                key={service.title}
+                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-900/10"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={`${service.title} by KidiWebTech in Hyderabad`}
+                    loading="lazy"
+                    className="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 rounded-lg bg-white px-3 py-2 text-xs font-extrabold text-blue-700 shadow">
+                    0{index + 1}
+                  </span>
+                </div>
+
+                <div className="p-7">
+                  <h3 className="text-xl font-bold text-slate-950">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    {service.description}
+                  </p>
+                  <p className="mt-5 border-t border-slate-100 pt-4 text-xs font-bold text-blue-600">
+                    {service.tags}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INDUSTRIES */}
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+        <Heading
+          eyebrow="Industry Solutions"
+          title="Website Design for Different Business Industries"
+          description="We create website experiences suited to different industries, audiences and business requirements."
+        />
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {industries.map((item) => (
+            <article
+              key={item.title}
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-2 hover:shadow-xl"
+            >
+              <img
+                src={item.image}
+                alt={`${item.title} website design`}
+                loading="lazy"
+                className="h-44 w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div className="p-6">
+                <h3 className="text-lg font-bold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {item.description}
+                </p>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* ── PROCESS ── */}
-      <section className="bg-blue-50 py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-bold text-blue-700 text-center mb-4">
-            Our Website Design Process
-          </h2>
-          <p className="text-gray-500 text-center mb-14 max-w-xl mx-auto">
-            A transparent, milestone-driven design process so you always know what's happening.
-          </p>
-          <div className="grid md:grid-cols-4 gap-6">
-            {process.map(({ step, title, desc }) => (
-              <div
-                key={step}
-                className="bg-white rounded-3xl p-8 border border-blue-100 relative"
-              >
-                <div className="text-5xl font-extrabold text-blue-100 mb-4 leading-none">
-                  {step}
+      {/* WHY CHOOSE US */}
+      <section className="bg-blue-50/70 py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
+          <div>
+            <Heading
+              eyebrow="Why KidiWebTech"
+              title="Your Website Design Partner in Hyderabad"
+              description="We combine creative design, business understanding and modern web technologies to create meaningful digital experiences."
+            />
+
+            <div className="space-y-5">
+              {benefits.map((benefit) => (
+                <div key={benefit} className="flex items-start gap-4">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
+                    ✓
+                  </span>
+                  <p className="font-semibold text-slate-800">{benefit}</p>
                 </div>
-                <h3 className="font-bold text-blue-700 text-lg mb-2">{title}</h3>
-                <p className="text-gray-600 text-sm leading-6">{desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            <a
+              href="/contact"
+              className="mt-8 inline-flex items-center gap-2 font-bold text-blue-700"
+            >
+              Start Your Website Project →
+            </a>
+          </div>
+
+          <div className="overflow-hidden rounded-3xl border border-blue-100 bg-white p-3 shadow-xl">
+            <img
+              src={images.team}
+              alt="Creative website design and development team"
+              loading="lazy"
+              className="h-[300px] w-full rounded-2xl object-cover sm:h-[430px]"
+            />
+            <div className="p-5">
+              <h3 className="text-xl font-bold text-slate-950">
+                Creative Design Meets Technology
+              </h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">
+                From initial concepts to responsive website development, we
+                focus on quality and usability.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── LOCAL HYDERABAD AREAS ── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-4xl font-bold text-blue-700 mb-4">
-          Website Design Across All Hyderabad Areas
-        </h2>
-        <p className="text-gray-600 leading-8 mb-10 max-w-3xl">
-          KidiWebTech provides <strong>website design services across Hyderabad</strong> including
-          all major business hubs and residential areas. Whether you run a clinic in
-          Banjara Hills or a tech startup in Hitech City, we are your local website
-          design partner.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          {locations.map((loc) => (
+      {/* TECHNOLOGIES */}
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+        <Heading
+          eyebrow="Our Technology Stack"
+          title="Modern Technologies for Website Design & Development"
+          description="We use suitable design and development technologies to create maintainable, responsive and functional websites."
+          center
+        />
+
+        <div className="flex flex-wrap justify-center gap-3">
+          {technologies.map((tech) => (
             <span
-              key={loc}
-              className="bg-blue-50 border border-blue-200 text-blue-700 font-semibold px-5 py-2 rounded-full text-sm"
+              key={tech}
+              className="rounded-xl border border-blue-100 bg-white px-5 py-4 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
             >
-              Website Design {loc}
+              {tech}
             </span>
           ))}
         </div>
       </section>
 
-      {/* ── FAQ ── */}
-      <section className="bg-blue-50 py-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="text-4xl font-bold text-blue-700 mb-4">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-gray-500 mb-12">
-            Common questions from Hyderabad business owners about website design.
-          </p>
-          <div className="space-y-8">
-            {faqs.map(({ q, a }) => (
-              <div
-                key={q}
-                className="bg-white rounded-2xl p-8 border border-blue-100"
+      {/* PROCESS */}
+      <section className="bg-slate-50 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Heading
+            eyebrow="How We Work"
+            title="Our Website Design Process"
+            description="A structured workflow to turn your business requirements into a professional website."
+            center
+          />
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {process.map((item) => (
+              <article
+                key={item.step}
+                className="rounded-2xl border border-slate-200 bg-white p-7 transition hover:border-blue-300 hover:shadow-lg"
               >
-                <h3 className="font-bold text-lg text-blue-700 mb-3">{q}</h3>
-                <p className="text-gray-600 leading-7">{a}</p>
-              </div>
+                <span className="text-5xl font-extrabold text-blue-100">
+                  {item.step}
+                </span>
+                <h3 className="mt-6 text-lg font-bold text-slate-950">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {item.description}
+                </p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── BOTTOM SEO TEXT ── */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-3xl font-bold text-blue-700 mb-6">
-          KidiWebTech — Hyderabad's Trusted Website Design Partner
-        </h2>
-        <div className="prose prose-blue max-w-none text-gray-600 leading-8 space-y-4">
-          <p>
-            KidiWebTech is a leading <strong>website design company in Hyderabad</strong> with
-            a track record of delivering beautiful, high-performing website designs for
-            businesses of all sizes. From small local shops in Ameerpet to IT companies
-            in Hitech City, we have helped hundreds of Hyderabad businesses make a
-            powerful first impression online.
-          </p>
-          <p>
-            Our <strong>website design services in Hyderabad</strong> cover everything from
-            simple business websites and landing pages to complex ecommerce stores and
-            corporate portals. Every design is built with SEO, speed, user experience,
-            and conversion in mind.
-          </p>
-          <p>
-            We design using modern tools like <strong>Figma, Adobe XD</strong> and develop
-            with <strong>Next.js, React, and WordPress</strong> to bring designs to life
-            that load fast, rank well on Google, and deliver an outstanding experience
-            on all devices. If you are searching for a{" "}
-            <strong>web design company in Hyderabad</strong> that delivers real results,
-            contact KidiWebTech today.
-          </p>
-        </div>
-      </section>
+      {/* LOCAL SEO */}
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+        <div className="rounded-3xl border border-blue-100 bg-white p-8 sm:p-12">
+          <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
+            Local Service Coverage
+          </span>
 
-      {/* ── CTA ── */}
-      <section className="bg-blue-600 text-white py-20">
-        <div className="max-w-4xl mx-auto text-center px-6">
-          <h2 className="text-4xl font-bold mb-4">
-            Ready to Design Your Website in Hyderabad?
+          <h2 className="mt-4 text-3xl font-extrabold text-slate-950 sm:text-4xl">
+            Website Design Services Across Hyderabad
           </h2>
-          <p className="mb-10 text-lg text-blue-100">
-            Talk with our Hyderabad website design team today. Free consultation,
-            no commitment.
+
+          <p className="mt-5 max-w-4xl leading-8 text-slate-600">
+            KidiWebTech works with startups, entrepreneurs and businesses
+            looking for professional website design services across Hyderabad,
+            including major business and technology locations.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="/contact"
-              className="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 rounded-full font-semibold transition-colors"
-            >
-              Request Free Quote
-            </a>
-            <a
-              href="https://wa.me/919390627367"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-2 border-white text-white hover:bg-blue-700 px-8 py-4 rounded-full font-semibold transition-colors"
-            >
-              💬 WhatsApp Now
-            </a>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            {locations.map((location) => (
+              <span
+                key={location}
+                className="rounded-full border border-blue-200 bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-700"
+              >
+                {location}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="bg-slate-50 py-20 lg:py-24">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <Heading
+            eyebrow="Frequently Asked Questions"
+            title="Website Design FAQs"
+            description="Answers to common questions about website design, pricing, responsive layouts and development."
+            center
+          />
+
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-2xl border border-slate-200 bg-white p-6 transition open:border-blue-300 open:shadow-sm"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
+                  <h3 className="text-base leading-7">{faq.q}</h3>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xl text-blue-600 transition group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+
+                <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INTERNAL LINKS */}
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+        <h2 className="text-2xl font-extrabold text-slate-950">
+          Explore More KidiWebTech Services
+        </h2>
+
+        <p className="mt-3 text-slate-600">
+          Explore our other website and digital development solutions.
+        </p>
+
+        <div className="mt-7 flex flex-wrap gap-6">
+          <a
+            href="/mobile-app-development-company-hyderabad"
+            className="font-semibold text-blue-700 hover:underline"
+          >
+            Mobile App Development →
+          </a>
+
+          <a
+            href="/digital-marketing-company-hyderabad"
+            className="font-semibold text-blue-700 hover:underline"
+          >
+            Digital Marketing →
+          </a>
+
+          <a
+            href="/contact"
+            className="font-semibold text-blue-700 hover:underline"
+          >
+            Contact Us →
+          </a>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="relative overflow-hidden bg-blue-700 py-20 text-white lg:py-24">
+        <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+
+        <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
+          <span className="text-sm font-bold uppercase tracking-widest text-blue-200">
+            Let's Create Your Website
+          </span>
+
+          <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-5xl">
+            Ready to Build a Professional Website for Your Business?
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-2xl leading-8 text-blue-100">
+            Share your website requirements with KidiWebTech. Let's create a
+            modern digital experience for your brand.
+          </p>
+
+          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+            <a
+              href="/contact"
+              className="rounded-xl bg-white px-8 py-4 font-bold text-blue-700 transition hover:bg-blue-50"
+            >
+              Get a Free Consultation
+            </a>
+
+            <a
+              href="https://wa.me/919390627367"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-white/50 px-8 py-4 font-bold text-white transition hover:bg-white/10"
+            >
+              WhatsApp Now
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
