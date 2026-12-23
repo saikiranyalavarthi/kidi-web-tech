@@ -108,7 +108,7 @@ export default function ProjectsPage() {
     {
       title: "Mithra TechNet Website",
       slug: "mithra-technet-website",
-      image: "/image9.jpg",
+      image: "/image21.png",
       link: "https://www.mithratechnet.com/",
       category: "IT Infrastructure & Networking Website",
       tools: ["Next.js", "React.js", "Tailwind CSS"],
