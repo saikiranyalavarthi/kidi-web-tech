@@ -51,6 +51,8 @@ const clients = [
   // { name: "Company 18", logo: "/Clients/logo18.webp" },
   { name: "Company 19", logo: "/Clients/logo19.webp" },
   { name: "Company 20", logo: "/Clients/logo20.png" },
+  { name: "Company 27", logo: "/Clients/logo26.png" },
+  { name: "Company 28", logo: "/Clients/logo27.jpg" },
   // { name: "Company 21", logo: "/Clients/logo25.jpg" },
   // { name: "Company 22", logo: "/Clients/logo22.webp" },
   // { name: "Company 23", logo: "/Clients/logo23.jpg" },

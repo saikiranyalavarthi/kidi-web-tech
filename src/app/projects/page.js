@@ -89,7 +89,37 @@ export default function ProjectsPage() {
     //   keywords:
     //     "Gurudeep AI Academy website, AI education website, online education platform, React JS development",
     // },
+    // {
+    //   title: "Dellve Website",
+    //   slug: "dellve-website",
+    //   image: "/image8.jpg",
+    //   link: "https://dellve.in/",
+    //   category: "Business Website",
+    //   tools: ["Website Development", "Responsive Design", "SEO"],
+    //   description:
+    //     "A professional business website designed to present the company's services, strengthen its online presence, and provide visitors with an easy browsing experience.",
+    //   seoTitle: "Dellve Website Development | KIDIWEBTECH",
+    //   seoDescription:
+    //     "Explore the Dellve website project by KIDIWEBTECH, featuring a professional online presence and responsive website experience.",
+    //   keywords:
+    //     "Dellve website, business website development, responsive website design, KIDIWEBTECH portfolio",
+    // },
 
+    {
+      title: "Mithra TechNet Website",
+      slug: "mithra-technet-website",
+      image: "/image9.jpg",
+      link: "https://www.mithratechnet.com/",
+      category: "IT Infrastructure & Networking Website",
+      tools: ["Next.js", "React.js", "Tailwind CSS"],
+      description:
+        "A professional IT infrastructure website showcasing network consulting, network design, SD-WAN, cloud networking, cybersecurity, and managed IT support services.",
+      seoTitle: "Mithra TechNet Website Development | KIDIWEBTECH",
+      seoDescription:
+        "Explore the Mithra TechNet website project by KIDIWEBTECH, featuring IT infrastructure consulting, enterprise networking, cybersecurity, cloud networking, and managed IT solutions.",
+      keywords:
+        "Mithra TechNet website, IT infrastructure website development, networking website design, cybersecurity website, enterprise networking website, KIDIWEBTECH portfolio",
+    },
     {
       title: "Epoque Group",
       slug: "epoque-group",
