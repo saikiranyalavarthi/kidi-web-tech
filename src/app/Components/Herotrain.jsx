@@ -8,9 +8,10 @@ export default function Herotrain() {
 
   const videos = [
     // "/videos/kidiwebtech-video2.mp4",
-    "/videos/kidiwebtech-video.mp4",
+
     "/videos/kidiwebtech-express1.mp4",
     "/videos/kidiwebtech-express.mp4",
+    "/videos/kidiwebtech-video.mp4",
   ];
 
   const handleVideoEnd = () => {

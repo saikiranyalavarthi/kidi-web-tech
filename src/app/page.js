@@ -21,6 +21,7 @@ import BrandHero from "./Components/BrandHero";
 
 import KidiFeaturesSection from "./Components/KidiFeaturesSection";
 import OrbitShowcase from "./Components/OrbitShowcase";
+import Herotrain from "./Components/Herotrain";
 
 
 /* =========================================================
@@ -114,7 +115,7 @@ export default function Home() {
   return (
     <div className="bg-black text-white font-sans overflow-x-hidden">
       {/* HERO SECTION */}
-      <Herosection />
+      <Herotrain/>
 
       {/* FESTIVAL BANNER */}
       <FestivalBanner />
