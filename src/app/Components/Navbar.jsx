@@ -1469,21 +1469,17 @@ export default function Navbar() {
           </span>
         </Link> */}
 
+        {/* LOGO */}
         <Link
           href="/"
           onClick={closeMenu}
           aria-label="KidiWebTech Home"
           className="flex shrink-0 items-center"
         >
-          <img
-            src="/kidiwebtech-logo.png"
-            alt="KidiWebTech - Website Development & Digital Marketing Agency in Hyderabad"
-            width={180}
-            height={60}
-            className="h-14 w-auto object-contain"
-          />
-          <span className="text-2xl font-extrabold tracking-tight text-slate-900">
-            Kidi<span className="text-blue-600">WebTech</span>
+          <span className="text-2xl font-extrabold tracking-tight">
+            <span className="text-blue-600">Kidi</span>
+            <span className="text-orange-500">Web</span>
+            <span className="text-blue-600">Tech</span>
           </span>
         </Link>
 
